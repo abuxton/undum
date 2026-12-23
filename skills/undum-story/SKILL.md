@@ -42,7 +42,7 @@ by accident. Commit a game only if the person asks you to publish it, using
 | `games/<slug>.html` | The page for the story. Created from `assets/story.html`. Ignored by git. |
 | `games/media/games/<slug>/<slug>.game.js` | The story itself. Created from `assets/story.game.js`. Ignored by git. |
 | `games/media/games/<slug>/` | Images or other media for this story only. |
-| `games/media/js/undum.js`, `games/media/css/**` | The engine and shared styles. **Don't edit these** for a story. If a story seems to need an engine change, stop and tell the person. To change a story's look, pick a theme from `games/media/css/themes/` with `undum.game.theme` (see `references/undum-api.md`); a new theme is a shared file, so ask first. |
+| `games/media/js/undum.js`, `games/media/css/**` | The engine and shared styles. **Don't edit these** for a story. If a story seems to need an engine change, stop and tell the person. A story's look comes from a theme in `games/media/css/themes/` (see step 1); a new theme is a shared file, so ask first and follow `references/writing-a-theme.md`. |
 | `games/tutorial.en.html`, `games/media/games/tutorial/` | Working reference. Read them when unsure how something looks in practice. |
 
 `<slug>` is lowercase with hyphens, for example `the-lighthouse-keeper`.
@@ -68,6 +68,19 @@ already answered.
   endings and at most 3 qualities (tracked character stats such as courage
   or gold). Go bigger only if asked.
 - **Tone and audience.** Copy the original's voice when adapting.
+- **Look.** Pick a theme to suit the story, from the files in
+  `games/media/css/themes/`, and suggest one rather than asking cold. The
+  samples suit:
+  - `scifi`: science fiction, cyberpunk, space, technology (neon terminal).
+  - `medieval`: fantasy, fairy tale, legend, historical (illuminated
+    manuscript with engraved initials).
+  - `night`: dark, quiet or night-time stories (dark panels, colours only).
+  - no theme: the default Undum look (parchment and red), which suits most
+    other stories.
+
+  Anyone can preview another theme with `?theme=NAME` on the page address.
+  If none fits and the person wants a new look, that's a shared file: agree
+  it with them first and follow `references/writing-a-theme.md`.
 
 ### 2. Map the story before writing prose
 
@@ -101,11 +114,15 @@ node skills/undum-story/scripts/scaffold.mjs \
   --author "Jane Doe" \
   --blurb "One short paragraph for the info panel." \
   [--credit "Adapted from 'X' by Y (1902), public domain."] \
-  [--lang en]
+  [--lang en] \
+  [--theme medieval]
 ```
 
 This copies both templates, fills in the title, author, blurb and credit,
 generates a unique `undum.game.id`, and refuses to overwrite existing files.
+`--theme` sets `undum.game.theme`; it refuses a name with no theme file and
+lists the themes there are. Leave it out for the default look. To change the
+theme later, edit that line in the game file.
 Run it from the repository root. It writes into this repository's
 `games/` by default. To build a game somewhere else, pass `--root DIR`. If
 `DIR` has no engine, `scaffold.mjs` symlinks `games/media/{js,css,img}` into
@@ -162,6 +179,8 @@ and reports:
 - missing page elements
 - situations the player can't reach
 - whether the story has endings
+- a theme name that is invalid or has no theme file (the browser would
+  quietly fall back to the default look)
 
 Fix every **ERROR**. Read each **WARN** and either fix it or say why it's
 intended. It cannot judge prose, and it cannot follow links that code builds
@@ -221,5 +240,5 @@ Undum replaying an old click history into a changed story.
 ## When you're done
 
 Report the files created, the story map (situations, endings and qualities), the
-checker result, and what you played through in the browser. Say what you
+theme (or the default look), the checker result, and what you played through in the browser. Say what you
 couldn't check.

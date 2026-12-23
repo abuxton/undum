@@ -177,6 +177,22 @@ const game = undum.game;
 if (!game.id) report("ERROR", gameRel, "undum.game.id is not set");
 if (!game.version) report("ERROR", gameRel, "undum.game.version is not set");
 if (typeof game.init !== "function") report("WARN", gameRel, "undum.game.init is not defined");
+// A bad theme quietly falls back to the default look in the browser, so say so here.
+if (game.theme !== undefined) {
+  if (typeof game.theme !== "string" || !/^[a-z0-9-]+$/.test(game.theme)) {
+    report("ERROR", gameRel, `undum.game.theme "${game.theme}" is not a valid name (lowercase letters, digits, hyphens); Undum will ignore it`);
+  } else {
+    const cssHref = (html.match(/<link\b[^>]*href=["']([^"']*undum\.css)["']/i) || [])[1];
+    if (!cssHref) {
+      report("WARN", htmlPath, "no undum.css link found, so the theme can't load");
+    } else {
+      const themeFile = join(htmlDir, dirname(cssHref), "themes", `${game.theme}.css`);
+      if (!existsSync(themeFile)) {
+        report("ERROR", gameRel, `undum.game.theme "${game.theme}": no theme file at ${themeFile}; the game would use the default look`);
+      }
+    }
+  }
+}
 const jsSituations = game.situations || {};
 if (!game.situations) report("ERROR", gameRel, "undum.game.situations is not defined");
 

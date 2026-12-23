@@ -2,12 +2,13 @@
 // Create a new Undum story from the skill's templates.
 //
 //   node skills/undum-story/scripts/scaffold.mjs --slug my-story --title "My Story" \
-//        --author "Name" [--blurb "..."] [--credit "..."] [--lang en] [--root .]
+//        --author "Name" [--blurb "..."] [--credit "..."] [--lang en] [--theme NAME] [--root .]
 //
 // Writes games/<slug>.html and games/media/games/<slug>/<slug>.game.js.
+// --theme sets undum.game.theme to one of games/media/css/themes/NAME.css.
 // Refuses to overwrite existing files. Exit code 1 on any error.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, symlinkSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, symlinkSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
@@ -77,6 +78,20 @@ if (lang !== "en") {
   langScript = `\n    <script type="text/javascript" src="media/js/lang/${lang}.js"></script>`;
 }
 
+const theme = args.theme;
+if (theme !== undefined) {
+  if (!/^[a-z0-9-]+$/.test(theme)) {
+    fail(`--theme must be lowercase letters, digits and hyphens (got "${theme}")`);
+  }
+  const themesDir = join(gamesDir, "media", "css", "themes");
+  if (!existsSync(join(themesDir, `${theme}.css`))) {
+    const have = existsSync(themesDir)
+      ? readdirSync(themesDir).filter((f) => f.endsWith(".css")).map((f) => f.slice(0, -4))
+      : [];
+    fail(`no theme "${theme}" (expected ${join(themesDir, theme + ".css")}); themes here: ${have.join(", ") || "none"}`);
+  }
+}
+
 const htmlOut = join(gamesDir, `${slug}.html`);
 const jsDir = join(gamesDir, "media", "games", slug);
 const jsOut = join(jsDir, `${slug}.game.js`);
@@ -101,13 +116,18 @@ const vars = {
 const fill = (tpl, v) => tpl.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in v ? v[k] : m));
 
 const html = fill(readFileSync(join(assets, "story.html"), "utf8"), vars);
-const js = fill(readFileSync(join(assets, "story.game.js"), "utf8"), {
+let js = fill(readFileSync(join(assets, "story.game.js"), "utf8"), {
   TITLE: escJsHtml(title),
   AUTHOR: escJsHtml(author),
   TITLE_TEXT: title,
   AUTHOR_TEXT: author,
   UUID: randomUUID(),
 });
+if (theme !== undefined) {
+  const commented = '// undum.game.theme = "night";';
+  if (!js.includes(commented)) fail("story.game.js template has no theme line to fill in");
+  js = js.replace(commented, `undum.game.theme = "${theme}";`);
+}
 
 const leftover = (html + js).match(/\{\{[A-Z_]+\}\}/);
 if (leftover) fail(`template placeholder left unfilled: ${leftover[0]}`);
@@ -117,4 +137,5 @@ writeFileSync(htmlOut, html);
 writeFileSync(jsOut, js);
 console.log(`✓ Created ${htmlOut}`);
 console.log(`✓ Created ${jsOut}`);
+if (theme !== undefined) console.log(`ℹ Theme: ${theme}`);
 console.log(`ℹ Next: write the story, then run: node skills/undum-story/scripts/check_story.mjs ${relative(process.cwd(), htmlOut)}`);

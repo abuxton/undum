@@ -123,6 +123,10 @@ settings:
 undum.game.theme = "night";
 ```
 
+The `undum-story` skill's `scaffold.mjs --theme NAME` writes that line
+for a new game, and its `check_story.mjs` reports a theme name with no
+theme file.
+
 The address wins over the game file, so you can preview other themes
 on a game that already has one. A theme name is lowercase letters,
 digits and hyphens. Any other name is ignored, and a missing theme file
@@ -157,6 +161,12 @@ path comes out wrong. Gradients are fine in a setting, but only one per
 setting: `undum.css` uses each image setting in a `background` shorthand
 with a colour, where a comma-separated list is invalid and the whole
 background disappears.
+
+To check a new theme's colours, run
+`node skills/undum-story/scripts/check_theme.mjs YOURNAME`: it reports the
+contrast of each text colour against its background, and image settings
+that would empty a background. The skill's
+`references/writing-a-theme.md` lists the other traps.
 
 To check a game in a theme automatically, pass the theme to the
 play-through: `node skills/undum-story/scripts/play_story.mjs
