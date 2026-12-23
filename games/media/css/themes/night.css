@@ -1,0 +1,61 @@
+/* Night: a dark Undum theme, using colours only.
+ *
+ * Use it with ?theme=night on the page address, or by putting
+ *     undum.game.theme = "night";
+ * in your game file. To make your own theme, copy this file to
+ * themes/YOURNAME.css (lowercase letters, digits and hyphens) and change
+ * the values. Every setting you can change is listed, with the default
+ * look, at the top of ../undum.css; leave out any you want to keep.
+ *
+ * Images: set the --...-image settings only to "none". To add your own
+ * image, write an ordinary rule instead, for example
+ *     body { background-image: url("night/stars.jpg"); }
+ * Its path is then relative to this file. (A url() inside a --setting is
+ * not: Chrome reads it relative to undum.css, which uses the setting.)
+ */
+:root {
+    --page-bg: #0d1117;
+    --page-image: none;
+    --title-bg: #1c2230;
+    --title-image: none;
+    --text-panel-bg: #161b26;
+    --text-panel-image: none;
+    --tools-bg: #1c2230;
+    --tools-image: none;
+
+    --ink: #d6dae3;
+    --ink-strong: #eef1f6;
+    --heading-ink: #b8c4e0;
+    --title-ink: #e6e9f2;
+    --title-shadow: none;
+    --muted-ink: #8a93a8;
+    --legal-ink: #8a93a8;
+    --warning-ink: #f0a08c;
+    --link: #8ab4ff;
+    --focus-ring: #8ab4ff;
+    --title-focus-ring: #8ab4ff;
+
+    --rule: #3a4357;
+    --faint-rule: rgba(255,255,255,0.12);
+    --accent: #3d4a66;
+    --accent-light: #56658a;
+    --option-hover: rgba(138,180,255,0.12);
+    --highlight: rgba(138,180,255,0.35);
+    --progress-track: rgba(255,255,255,0.06);
+
+    --button-ink: #e6e9f2;
+    --button-disabled-bg: #252c3b;
+    --button-disabled-ink: #5c6680;
+
+    --toolbar-image: none;
+    --toolbar-ink: #b8c4e0;
+    --toolbar-button-image: linear-gradient(#2a3550, #1f2840);
+    --toolbar-button-ink: #e6e9f2;
+    --toolbar-button-border: #3d4a66;
+}
+
+/* Extra rules a theme may add: here, the toolbar needs a colour now
+   that its image is gone. */
+#toolbar {
+    background-color: #161b26;
+}

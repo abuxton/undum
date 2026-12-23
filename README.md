@@ -99,6 +99,52 @@ load it from Google again, add this line to your page's `<head>`:
 <link href="https://fonts.googleapis.com/css?family=Tangerine" rel="stylesheet">
 ```
 
+## Themes
+
+A theme changes how a game looks: colours, fonts and background
+images. The layout stays the same. Undum ships one sample theme,
+`night`, a dark look made from colours only.
+
+To try a theme on any game, add `?theme=NAME` to the page address, for
+example `tutorial.en.html?theme=night`.
+
+To give your game a theme, set it in your game file, next to the speed
+settings:
+
+```javascript
+undum.game.theme = "night";
+```
+
+The address wins over the game file, so you can preview other themes
+on a game that already has one. A theme name is lowercase letters,
+digits and hyphens. Any other name is ignored, and a missing theme file
+leaves the default look, so a typo never breaks the game. The page
+stays hidden until the theme has loaded, so players don't see the
+default look flash up first.
+
+To write a theme, copy `games/media/css/themes/night.css` to
+`games/media/css/themes/YOURNAME.css` and change the values. Each value
+is a CSS custom property (a named setting such as `--page-bg` or
+`--link`). They are all listed, with the default look, at the top of
+`games/media/css/undum.css`; leave out any you want to keep. The main
+ones are:
+
+| Setting | What it colours |
+|---|---|
+| `--page-bg`, `--page-image` | The page behind everything |
+| `--title-bg`, `--title-image` | The title card's frame |
+| `--text-panel-bg`, `--text-panel-image` | The story text and the title label |
+| `--tools-bg`, `--tools-image` | The side panels |
+| `--ink`, `--heading-ink`, `--title-ink` | Story text, headings, the title |
+| `--link`, `--accent` | Links; option borders, buttons and bars |
+| `--body-font`, `--title-font` | The text font and the decorative title font |
+
+A theme can add ordinary CSS rules too. Use them for your own images:
+write `body { background-image: url("mytheme/sky.jpg"); }` rather than
+putting the `url()` in a `--...-image` setting. Chrome reads a `url()`
+inside a setting relative to `undum.css`, not your theme file, so the
+path comes out wrong.
+
 Reference documentation, including full API details, is at
 [http://idmillington.github.io/undum/](http://idmillington.github.io/undum/),
 and is also included in the repository.

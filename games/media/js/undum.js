@@ -1848,6 +1848,65 @@
         language: {}
     };
 
+    /* Themes: media/css/themes/NAME.css, which set the look settings
+     * at the top of undum.css. The URL (?theme=NAME) wins, for
+     * previewing; then the game's own choice (undum.game.theme); else
+     * the default look. Names are lowercase letters, digits and
+     * hyphens; anything else is ignored. */
+    var themeNamePattern = /^[a-z0-9-]+$/;
+    var chooseTheme = function() {
+        var fromUrl = null;
+        try {
+            fromUrl = new URLSearchParams(window.location.search).get("theme");
+        } catch (err) {
+            fromUrl = null;
+        }
+        var candidates = [fromUrl, game.theme];
+        for (var i = 0; i < candidates.length; ++i) {
+            var name = candidates[i];
+            if (typeof name === "string" && themeNamePattern.test(name)) {
+                return name;
+            }
+        }
+        return null;
+    };
+
+    /* Add the theme's stylesheet after the Undum stylesheets. The page
+     * stays hidden until it has loaded (or failed to), so the player
+     * never sees the default look flash first. A missing theme file
+     * leaves the default look. */
+    var loadTheme = function(name) {
+        if (!name) return;
+        // Find the themes folder next to undum.css, so pages outside
+        // games/ still work; fall back to the usual layout.
+        var base = "media/css/";
+        $("link[rel~='stylesheet']").each(function() {
+            var href = this.getAttribute("href") || "";
+            if (/(^|\/)undum\.css(\?|#|$)/.test(href)) {
+                base = href.replace(/undum\.css([?#].*)?$/, "");
+            }
+        });
+        var html = document.documentElement;
+        var reveal = function() {
+            html.style.visibility = "";
+        };
+        html.style.visibility = "hidden";
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = base + "themes/" + name + ".css";
+        link.setAttribute("data-undum-theme", name);
+        link.onload = reveal;
+        link.onerror = function() {
+            $(link).remove();
+            html.removeAttribute("data-theme");
+            reveal();
+        };
+        // Never leave the page hidden if the browser reports nothing.
+        setTimeout(reveal, 3000);
+        document.head.appendChild(link);
+        html.setAttribute("data-theme", name);
+    };
+
     /* Set up the game when everything is loaded. */
     $(function() {
         // Game files may set animation speeds at the top level (as the
@@ -1863,6 +1922,9 @@
                 system.options[optionKey] = game[gameKey];
             }
         });
+
+        // Apply a visual theme, if one is chosen.
+        loadTheme(chooseTheme());
 
         // Respect the player's "reduce motion" setting: jQuery then
         // jumps straight to the end of every animation.
