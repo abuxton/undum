@@ -15,6 +15,12 @@ files: [games/media/js/undum.js, games/media/js/jquery-2.1.3.min.js]
   tech: Random(seed), undum.js:2100
 - [x] Disable a link after it is clicked once {#engine-once}
   tech: `once` class handling in augmentLinks, undum.js:1690-1695
+- [x] Fix the engine bugs authors trip over {#engine-bugfix}
+  tech: speed settings, once links after load, AssertionError name, eval -> new Function; GitHub #2, Until TICKET-4
+  by: claude
+- [ ] Run on a current jQuery {#engine-jquery}
+  tech: jQuery 2.1.3 -> 3.7.1, drop deprecated APIs; GitHub #3, Until TICKET-5 (after TICKET-4)
+  from: roadmap
 
 ## Translate the game interface {#i18n}
 tech: per-language string tables in undum.language, chosen from <html lang>
@@ -33,6 +39,9 @@ files: [games/media/css/**, games/media/img/**]
   tech: undum.css
 - [x] Lay out the page on phones {#look-mobile}
   tech: undum-mobile.css + isMobileDevice, undum.js:57
+- [x] Let players zoom, use the keyboard and turn off motion {#look-a11y}
+  tech: viewport, IE leftovers, optional font, focus styles, prefers-reduced-motion; GitHub #2, Until TICKET-4
+  by: claude
 
 ## Write and play stories {#stories}
 tech: one HTML page + one *.game.js per story
@@ -63,9 +72,12 @@ files: [skills/**, source/.gitkeep, .gitignore]
 ## Serve games locally for testing {#serve}
 tech: tiny web server on :8000 so localStorage saves work
 links: [stories]
-files: [test_webservers/**]
+files: [test_webservers/**, .github/workflows/**]
 - [x] Start a local server with Ruby {#serve-ruby}
   tech: test_webservers/serve.rb (WEBrick, DocumentRoot ../games)
+- [ ] Serve games with one command and check them on every pull request {#serve-ci}
+  tech: python3 -m http.server docs, serve.rb optional, Node-only GitHub Action running check_story.mjs; GitHub #4, Until TICKET-6
+  from: roadmap
 
 ## Explain how to write a story {#docs}
 kind: knowledge
@@ -88,3 +100,8 @@ files: [docs/**, README.md, CREDITS, LICENSE]
 - 2026-12-23 — Story inputs go in source/, which is git-ignored except for a .gitkeep.
 - 2026-12-23 — Superseded the earlier dest/ folder: generated games go in games/, matching Undum's docs. .gitignore ignores every page and story folder in games/ except the tutorial, so new games never land in a commit unless published on purpose with git add -f (Until TICKET-3).
 - 2026-12-23 — {#docs-build} is unchecked: docs/out/doc is gitignored and absent, so there's no evidence the site has been built here.
+- 2026-12-23 — Engine modernisation is now in scope, in this fork only. Plan: fix bugs and markup first (TICKET-4, #2), then jQuery 3.7.1 (TICKET-5, #3), then serving and CI (TICKET-6, #4). No build step, no frameworks, and game files that use $ must keep working. Work is tracked in both Until and GitHub issues, which are now enabled on the fork.
+- 2026-12-23 — TICKET-4 design:
+  - Game-level speed settings (undum.game.fadeSpeed, slideUpSpeed, mobileHide) are copied over system.options at startup, so existing game files work as written.
+  - `once` is recorded in each saved click, and the replay hides those links again; old saves without the flag still load.
+  - The Google Tangerine font link is removed from the pages. The CSS font stack keeps Tangerine first, so it is used if installed, and the README explains how to load it again.

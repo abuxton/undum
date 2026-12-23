@@ -35,7 +35,10 @@ undum.game.init = function(character, system) {
 ```
 
 Optional speed settings in milliseconds, which the tutorial also sets:
-`undum.game.fadeSpeed`, `undum.game.slideUpSpeed` and `undum.game.mobileHide`.
+`undum.game.fadeSpeed`, `undum.game.slideUpSpeed`, `undum.game.mobileHide` and
+`undum.game.progressBarSpeed`. They override the engine's defaults in
+`system.options`. Players whose system asks for reduced motion get no
+animation at all, whatever these say.
 
 ## 2. Situations
 
@@ -107,7 +110,7 @@ CSS classes that change behaviour:
 | Class | On | Effect |
 |---|---|---|
 | `transient` | any element | Removed from the page when the player leaves the situation. Use it for choice prompts ("Where now?") so the transcript reads as prose. |
-| `once` | `<a>` | The link and every other link to the same target are removed after one click. **They come back after a load if the save was made in that situation.** |
+| `once` | `<a>` | The link and every other link to the same target are removed after one click. Loading a save hides them again (saves from older engines excepted). |
 | `sticky` | `<a>` | Stays clickable after the player moves on. |
 | `raw` | `<a>` | Never treated as a story link. |
 
@@ -219,6 +222,5 @@ You can define these on `undum.game`:
 - **A situation with no links and no `choices`** is an ending, whether
   you meant it to be or not.
 - **Text that should only appear once.** Track it in
-  `character.sandbox` and check it before writing. Don't rely on `once` links:
-  if the game was saved in the same situation, they come back when the save
-  loads.
+  `character.sandbox` and check it before writing. A `once` link only hides
+  the link; it doesn't stop code from running twice.

@@ -142,11 +142,11 @@ Rules that cost the most time when broken:
   If the story changes the character text along the way, set it again in
   each ending's `enter`. Otherwise the panel keeps whatever an earlier scene
   said.
-- **`once` links can come back after a save is loaded**, when the save was
-  made in the same situation, because the replay doesn't re-hide them. (Links
-  in earlier situations become plain text anyway.) Use `once` only to avoid
-  repeated description, never to stop the player doing something twice. Track
-  that with a quality or `character.sandbox` and check it with `canView`.
+- **`once` hides a link, it doesn't enforce a rule.** The engine records
+  `once` clicks in the save and hides those links again when the save loads,
+  but saves made with an older engine don't carry that record. Use `once` to
+  avoid repeated description. To stop the player doing something twice, track
+  it with a quality or `character.sandbox` and check it with `canView`.
 
 ### 5. Check the structure
 
