@@ -17,7 +17,8 @@ undum.game.fadeSpeed = 1500;
 undum.game.slideUpSpeed = 500;
 undum.game.mobileHide = 2000;
 
-/* Optional look: a theme from games/media/css/themes/, e.g. "night". */
+/* Optional look: a theme from games/media/css/themes/, e.g. "night",
+ * "scifi" or "medieval". scaffold.mjs --theme NAME fills this in. */
 // undum.game.theme = "night";
 
 undum.game.situations = {
