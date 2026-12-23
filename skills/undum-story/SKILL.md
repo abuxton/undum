@@ -169,6 +169,18 @@ at runtime, so step 6 is still needed.
 
 ### 6. Play it in a browser
 
+Start with the automatic play-through. It needs Node 22+ and Chrome, and
+clicks through the story in a headless browser until it reaches endings:
+
+```bash
+node skills/undum-story/scripts/play_story.mjs games/<slug>.html --walks 8
+```
+
+It lists the endings it reached and fails on any script error or missing
+file (an image path, say). Endings it never reached may need more walks, or
+may be unreachable: check the story map. It can't judge the prose or test
+saving, so still play it yourself:
+
 Saving only works when the page is served over http, not opened as a file:
 
 ```bash

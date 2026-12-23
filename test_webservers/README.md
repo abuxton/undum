@@ -7,21 +7,21 @@ needed because some browsers refuse to store data in localSettings when
 serving files from a file:/// url. Simply start one of these servers
 and use the http://localhost:8000/ address instead.
 
-For example, the ruby server (requires Ruby installed):
+The simplest option needs nothing but Python 3, which comes with macOS and
+most Linux systems. From the repository root:
+
+    cd games && python3 -m http.server 8000 --bind 127.0.0.1
+
+The Ruby server below is optional. It needs the WEBrick gem, which Ruby
+hasn't shipped since 3.0, so run `gem install webrick` first.
+
+For example, the ruby server (requires Ruby and the webrick gem):
 
     ruby serve.rb
 
 Or on a unix-type machine;
 
     ./serve.rb
-
-Similarly for Python (again you'll need Python installed)
-
-    chdir games
-    python -m http.server
-
-You might already have Python installed, it is installed on Macs and Linux
-machines by default.
 
 If you have a minimal (< 20 lines) web server that can do this job in another
 language, please ping me and I'll add it here. I am particularly interested in
