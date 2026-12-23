@@ -49,7 +49,7 @@ neither, or if the theme file is missing, the game uses the default look.
 Sample themes in `games/media/css/themes/`, all CSS only:
 - `night`: dark, colours only.
 - `scifi`: neon-noir terminal (monospace, cyan and magenta lines, glowing headings and links). Suits science fiction and cyberpunk.
-- `medieval`: illuminated manuscript (vellum, red and lapis, a gilded capital on each passage's first paragraph). Suits fantasy and historical stories.
+- `medieval`: illuminated manuscript (vellum, red and lapis, an engraved initial on red vines opening each passage, in the bundled Arabesque Initialen font). Suits fantasy and historical stories.
 
 To play a game through in a theme: `play_story.mjs games/<slug>.html --query theme=<name>`.
 
