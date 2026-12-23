@@ -28,11 +28,19 @@ and passes the checks below.
 All paths are relative to the repository root, the folder containing `games/` and
 `skills/`.
 
+**Story material is kept out of git by default.** Source texts go in
+`source/` and generated games go in `dest/`. Git ignores both folders except
+for their `.gitkeep` files, so neither a source text nor a generated game ends
+up in a commit by accident. Put a finished game into `games/` only if the
+person asks you to publish it in the repository.
+
 | Path | What it is |
 |---|---|
-| `games/<slug>.html` | The page for the story. Created from `assets/story.html`. |
-| `games/media/games/<slug>/<slug>.game.js` | The story itself. Created from `assets/story.game.js`. |
-| `games/media/games/<slug>/` | Images or other media for this story only. |
+| `source/` | Texts to adapt (Markdown, notes and so on). Read them; never edit them. Ignored by git. |
+| `dest/games/<slug>.html` | The page for the story. Created from `assets/story.html`. Ignored by git. |
+| `dest/games/media/games/<slug>/<slug>.game.js` | The story itself. Created from `assets/story.game.js`. |
+| `dest/games/media/games/<slug>/` | Images or other media for this story only. |
+| `dest/games/media/{js,css,img}` | Symlinks to the engine, created by `scaffold.mjs`. |
 | `games/media/js/undum.js`, `games/media/css/**` | The engine and shared styles. **Don't edit these** for a story. If a story seems to need an engine change, stop and tell the person. |
 | `games/tutorial.en.html`, `games/media/games/tutorial/` | Working reference. Read them when unsure how something looks in practice. |
 
@@ -49,9 +57,15 @@ already answered.
   adapt? For an existing text, ask who holds the rights unless the person
   already said. Public-domain works or the person's own writing are fine.
   Record the original author and source in the page's credits either way.
-- **Length.** As a default for a short story: 8–20 situations, 2–4 endings, and
-  at most 3 qualities (tracked character stats such as courage or gold).
-  Go bigger only if asked.
+- **What to adapt.** A source file may hold more than the story: front matter,
+  tags, links to other notes, a "Connections" footer. Adapt only the story
+  text. If a file holds several stories or scenes, make one game for each unless
+  the person says otherwise.
+- **Length.** Size the game to the source; don't pad it. As a rough guide,
+  plan one situation for every 150–300 words of source. A 2,000-word story
+  gives about 8–15 situations, and a 300-word scene about 5–7. Aim for 2–4
+  endings and at most 3 qualities (tracked character stats such as courage
+  or gold). Go bigger only if asked.
 - **Tone and audience.** Copy the original's voice when adapting.
 
 ### 2. Map the story before writing prose
@@ -86,12 +100,15 @@ node skills/undum-story/scripts/scaffold.mjs \
   --author "Jane Doe" \
   --blurb "One short paragraph for the info panel." \
   [--credit "Adapted from 'X' by Y (1902), public domain."] \
-  [--lang en]
+  [--lang en] \
+  --root dest
 ```
 
 This copies both templates, fills in the title, author, blurb and credit,
 generates a unique `undum.game.id`, and refuses to overwrite existing files.
-Run it from the repository root.
+If the folder given by `--root` has no engine yet, it symlinks
+`games/media/{js,css,img}` from this repository into it. Run it from the
+repository root. Leave out `--root` only to publish a game into `games/`.
 
 ### 4. Write the game
 
@@ -121,15 +138,19 @@ Rules that cost the most time when broken:
   `undum.game.qualityGroups`.
 - **Endings**: an ending is a situation with no links out. Close it with a
   heading such as `<h1>The End</h1>` so the player knows the story is over.
-- **`once` links come back after a save is loaded**, because the replay doesn't
-  re-hide them. Use `once` only to avoid repeated description, never to stop the
-  player doing something twice. Track that with a quality or
-  `character.sandbox` and check it with `canView`.
+  If the story changes the character text along the way, set it again in
+  each ending's `enter`. Otherwise the panel keeps whatever an earlier scene
+  said.
+- **`once` links can come back after a save is loaded**, when the save was
+  made in the same situation, because the replay doesn't re-hide them. (Links
+  in earlier situations become plain text anyway.) Use `once` only to avoid
+  repeated description, never to stop the player doing something twice. Track
+  that with a quality or `character.sandbox` and check it with `canView`.
 
 ### 5. Check the structure
 
 ```bash
-node skills/undum-story/scripts/check_story.mjs games/<slug>.html
+node skills/undum-story/scripts/check_story.mjs dest/games/<slug>.html
 ```
 
 The checker runs the game file against a stand-in for Undum, without a browser,
@@ -150,13 +171,33 @@ at runtime, so step 6 is still needed.
 Saving only works when the page is served over http, not opened as a file:
 
 ```bash
-cd games && python3 -m http.server 8000   # or: cd test_webservers && ruby serve.rb
+cd dest/games && python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Open `http://localhost:8000/<slug>.html`. Play through to every ending and
-watch the browser console for errors. Save partway, reload, and check that the
-game resumes in the same place. If you have browser tools, use them;
-otherwise give the person the URL and the routes to try.
+Port 8000 (the repo's usual one) is often taken by another program, so any
+free port will do. Open `http://127.0.0.1:8765/<slug>.html`. Play through to
+every ending and watch the browser console for errors. Save partway, reload,
+and check that the game resumes in the same place. Stop the server when you
+are done.
+
+If you have browser tools, you don't need to click every link by hand. Run
+this in the page to follow a route through the story; it uses Undum's own
+click handlers:
+
+```js
+const play = async (hrefs) => { for (const h of hrefs) {
+  const a = $("#content a").filter(function(){ return $(this).attr("href") === h; });
+  if (!a.length) return "missing " + h;
+  a.last().click(); await new Promise(r => setTimeout(r, 2200)); } return "ok"; };
+$("#title").click(); await new Promise(r => setTimeout(r, 2500));
+await play(["descend", "./look", "deed", "hour"]);   // one route, from the story map
+```
+
+Use one route per ending, and check that options gated by `canView` appear or
+stay hidden as the map says. To start again, clear the `undum_*` keys in
+`localStorage` and reload. Don't use the Erase button, which may open a
+confirmation dialog. Without browser tools, give the person the URL and the
+routes to try.
 
 ### 7. Changing a story later
 

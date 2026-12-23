@@ -3,3 +3,9 @@ docs/out/doc
 ve
 .DS_Store
 .agenttrail/
+
+# Story inputs and generated games stay local; only the folders are tracked.
+source/*
+!source/.gitkeep
+dest/*
+!dest/.gitkeep

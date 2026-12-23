@@ -107,7 +107,7 @@ CSS classes that change behaviour:
 | Class | On | Effect |
 |---|---|---|
 | `transient` | any element | Removed from the page when the player leaves the situation. Use it for choice prompts ("Where now?") so the transcript reads as prose. |
-| `once` | `<a>` | The link and every other link to the same target are removed after one click. **They come back when a saved game is loaded.** |
+| `once` | `<a>` | The link and every other link to the same target are removed after one click. **They come back after a load if the save was made in that situation.** |
 | `sticky` | `<a>` | Stays clickable after the player moves on. |
 | `raw` | `<a>` | Never treated as a story link. |
 
@@ -143,7 +143,7 @@ how one is shown in the side panel. A quality with no definition is never shown.
 | `IntegerQuality(title, opts)` | The rounded whole number |
 | `NonZeroIntegerQuality` | The whole number, hidden while it is 0 |
 | `NumericQuality` | The exact value, decimals included |
-| `WordScaleQuality(title, ["poor","fair","good"], {offset: 0})` | A word chosen by the value |
+| `WordScaleQuality(title, ["poor","fair","good"], {offset: 0, useBonuses: false})` | A word chosen by the value. Values beyond the list show as "good+1" unless `useBonuses: false`. |
 | `FudgeAdjectivesQuality` | A FUDGE adjective, from terrible to superb |
 | `OnOffQuality(title, {onDisplay: "&#10003;"})` | The `onDisplay` text, hidden while it is 0 |
 | `YesNoQuality(title, {yesDisplay, noDisplay})` | Yes or no |
@@ -219,5 +219,6 @@ You can define these on `undum.game`:
 - **A situation with no links and no `choices`** is an ending, whether
   you meant it to be or not.
 - **Text that should only appear once.** Track it in
-  `character.sandbox` and check it before writing. Don't rely on `once` links,
-  which return after a save loads.
+  `character.sandbox` and check it before writing. Don't rely on `once` links:
+  if the game was saved in the same situation, they come back when the save
+  loads.

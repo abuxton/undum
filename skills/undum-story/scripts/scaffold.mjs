@@ -7,8 +7,8 @@
 // Writes games/<slug>.html and games/media/games/<slug>/<slug>.game.js.
 // Refuses to overwrite existing files. Exit code 1 on any error.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, symlinkSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 
@@ -53,7 +53,19 @@ const lang = args.lang || "en";
 const root = resolve(args.root || ".");
 const gamesDir = join(root, "games");
 if (!existsSync(join(gamesDir, "media", "js", "undum.js"))) {
-  fail(`no games/media/js/undum.js under ${root}; run from the repository root or pass --root`);
+  // An output root outside games/ (e.g. --root dest): link the engine in from
+  // the repository this skill lives in, so the story plays without copying it.
+  const repoMedia = resolve(here, "..", "..", "..", "games", "media");
+  if (!existsSync(join(repoMedia, "js", "undum.js"))) {
+    fail(`no games/media/js/undum.js under ${root}, and no Undum checkout next to the skill to link from`);
+  }
+  const mediaDir = join(gamesDir, "media");
+  mkdirSync(mediaDir, { recursive: true });
+  for (const d of ["js", "css", "img"]) {
+    const link = join(mediaDir, d);
+    if (!existsSync(link)) symlinkSync(relative(mediaDir, join(repoMedia, d)), link);
+  }
+  console.log(`ℹ Linked the Undum engine into ${mediaDir}`);
 }
 
 let langScript = "";
@@ -105,4 +117,4 @@ writeFileSync(htmlOut, html);
 writeFileSync(jsOut, js);
 console.log(`✓ Created ${htmlOut}`);
 console.log(`✓ Created ${jsOut}`);
-console.log(`ℹ Next: write the story, then run: node skills/undum-story/scripts/check_story.mjs games/${slug}.html`);
+console.log(`ℹ Next: write the story, then run: node skills/undum-story/scripts/check_story.mjs ${relative(process.cwd(), htmlOut)}`);
