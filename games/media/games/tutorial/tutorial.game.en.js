@@ -42,7 +42,7 @@ undum.game.situations = {
         digital form gives you far more flexibility to tell rich stories\
         and introduce more interesting game elements.</p>\
         \
-        <p class='transient'>Click <a href='hub'>this link to\
+        <p class='transient'>Click <a href='hubb'>this link to\
         continue...</a></p>"
     ),
 
