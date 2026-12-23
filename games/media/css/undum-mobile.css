@@ -1,3 +1,5 @@
+/* Phone layout. Colours and images come from the settings at the top of
+   undum.css, so themes apply here too. */
 body {
     margin: 0;
     font-size: 18.5px;
@@ -30,7 +32,7 @@ body {
     position: static;
 }
 .tools {
-    background-image: url("../img/text_bg.jpg");
+    background-image: var(--text-panel-image);
     position: relative;
     width: auto;
 }
@@ -61,7 +63,7 @@ body {
     left: 0;
     right: 0;
     top: 0;
-    background: transparent url("../img/toolbar_bg.jpg") repeat-x top left;
+    background: transparent var(--toolbar-image) repeat-x top left;
     height: 36px;
     padding: 8px;
     overflow: hidden;
@@ -74,7 +76,7 @@ body {
     font-size: 22px;
     margin: 8px 0 0 0;
     padding: 0 10px;
-    color: #fc6;
+    color: var(--toolbar-ink);
     text-shadow: 0 -1px 0 rgba(0,0,0,0.4);
 }
 #toolbar .nav {
@@ -84,16 +86,14 @@ body {
 #toolbar .nav a {
     font-size: 16px;
     line-height: 20px;
-    color: white;
+    color: var(--toolbar-button-ink);
     padding: 4px 16px;
     float: right;
     text-decoration: none;\
     text-shadow: 0 1px 0 rgba(0,0,0,0.4);
     -webkit-border-radius: 6px;
-    background-image: -webkit-gradient(linear, left top, left bottom,
-                                       from(#C00), color-stop(0.45, #a00),
-                                       color-stop(0.55, #900), to(#900));
-    border: 2px solid #600;
+    background-image: var(--toolbar-button-image);
+    border: 2px solid var(--toolbar-button-border);
 }
 #menu {
     display: none;
@@ -102,7 +102,7 @@ body {
     left: 0;
     right: 0;
     font-size: 16px;
-    background-image: url("../img/tools_bg.jpg");
+    background-image: var(--tools-image);
     z-index: 200;
     list-style-type: none;
     padding: 10px 0 0 0;
@@ -112,7 +112,7 @@ body {
     box-shadow: 0 0 16px rgba(0,0,0,0.75);
 }
 #menu li {
-    border-bottom: 1px solid rgba(0,0,0,0.25);
+    border-bottom: 1px solid var(--faint-rule);
 }
 #menu li:last-child {
     border-bottom: none;

@@ -42,9 +42,9 @@ files: [games/media/css/**, games/media/img/**]
 - [x] Let players zoom, use the keyboard and turn off motion {#look-a11y}
   tech: viewport, IE leftovers, optional font, focus styles, prefers-reduced-motion; GitHub #2, Until TICKET-4
   by: claude
-- [ ] Let each game pick a visual theme {#look-themes}
+- [x] Let each game pick a visual theme {#look-themes}
   tech: CSS custom properties for colours/images/fonts, themes/NAME.css, chosen by ?theme= or undum.game.theme; one sample theme; GitHub #8, Until TICKET-8
-  from: roadmap
+  by: claude
 
 ## Write and play stories {#stories}
 tech: one HTML page + one *.game.js per story
@@ -104,6 +104,7 @@ files: [docs/**, README.md, CREDITS, LICENSE]
 - 2026-12-23 — Until (untl) runs the work and the CI/CD workflow (Tickets, Jobs, claims). agenttrail monitors agent activity through this file. Tasks tracked in Until also appear here.
 - 2026-12-23 — Added the {#story-skill} component. It owns skills/**, which no other component claims. {#stories} will rely on it, and it already has a second task (the test run). Tracked in Until as TICKET-2.
 - 2026-12-23 — Story inputs go in source/, which is git-ignored except for a .gitkeep.
+- 2026-12-23 — Themes ({#look-themes}) only override CSS settings declared at the top of undum.css; theme images go in ordinary rules, because Chrome resolves url() in a --setting against undum.css, not the theme file. scaffold.mjs gets no --theme option: one line in the game file does it (claude).
 - 2026-12-23 — Superseded the earlier dest/ folder: generated games go in games/, matching Undum's docs. .gitignore ignores every page and story folder in games/ except the tutorial, so new games never land in a commit unless published on purpose with git add -f (Until TICKET-3).
 - 2026-12-23 — {#docs-build} is unchecked: docs/out/doc is gitignored and absent, so there's no evidence the site has been built here.
 - 2026-12-23 — Engine modernisation is now in scope, in this fork only. Plan: fix bugs and markup first (TICKET-4, #2), then jQuery 3.7.1 (TICKET-5, #3), then serving and CI (TICKET-6, #4). No build step, no frameworks, and game files that use $ must keep working. Work is tracked in both Until and GitHub issues, which are now enabled on the fork.

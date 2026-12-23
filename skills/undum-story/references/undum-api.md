@@ -40,6 +40,12 @@ Optional speed settings in milliseconds, which the tutorial also sets:
 `system.options`. Players whose system asks for reduced motion get no
 animation at all, whatever these say.
 
+Optional theme: `undum.game.theme = "night";` picks the look from
+`games/media/css/themes/night.css`. The name must be lowercase letters, digits
+and hyphens; any other value is ignored. A `?theme=NAME` on the page address
+overrides it, which is handy for previewing (`mygame.html?theme=night`). With
+neither, or if the theme file is missing, the game uses the default look.
+
 ## 2. Situations
 
 ### SimpleSituation(content, opts): use this for almost everything

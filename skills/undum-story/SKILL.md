@@ -42,7 +42,7 @@ by accident. Commit a game only if the person asks you to publish it, using
 | `games/<slug>.html` | The page for the story. Created from `assets/story.html`. Ignored by git. |
 | `games/media/games/<slug>/<slug>.game.js` | The story itself. Created from `assets/story.game.js`. Ignored by git. |
 | `games/media/games/<slug>/` | Images or other media for this story only. |
-| `games/media/js/undum.js`, `games/media/css/**` | The engine and shared styles. **Don't edit these** for a story. If a story seems to need an engine change, stop and tell the person. |
+| `games/media/js/undum.js`, `games/media/css/**` | The engine and shared styles. **Don't edit these** for a story. If a story seems to need an engine change, stop and tell the person. To change a story's look, pick a theme from `games/media/css/themes/` with `undum.game.theme` (see `references/undum-api.md`); a new theme is a shared file, so ask first. |
 | `games/tutorial.en.html`, `games/media/games/tutorial/` | Working reference. Read them when unsure how something looks in practice. |
 
 `<slug>` is lowercase with hyphens, for example `the-lighthouse-keeper`.

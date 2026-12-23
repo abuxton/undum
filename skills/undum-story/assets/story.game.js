@@ -17,6 +17,9 @@ undum.game.fadeSpeed = 1500;
 undum.game.slideUpSpeed = 500;
 undum.game.mobileHide = 2000;
 
+/* Optional look: a theme from games/media/css/themes/, e.g. "night". */
+// undum.game.theme = "night";
+
 undum.game.situations = {
     start: new undum.SimpleSituation(
         "<h1>{{TITLE}}</h1>\
