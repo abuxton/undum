@@ -174,7 +174,7 @@
             // (use the canView function to do context sensitive
             // manipulation).
             if (opts.tags !== undefined) {
-                if ($.isArray(opts.tags)) {
+                if (Array.isArray(opts.tags)) {
                     this.tags = opts.tags;
                 } else {
                     this.tags = opts.tags.split(/[ \t,]+/);
@@ -213,7 +213,7 @@
      * list of options generated automatically by the given
      * situation. */
     Situation.prototype.canView = function(character, system, situation) {
-        if ($.isFunction(this._canView)) {
+        if (typeof this._canView === "function") {
             return this._canView(character, system, situation);
         } else {
             return this._canView;
@@ -222,7 +222,7 @@
     /* Determines whether this situation should be clickable within a
      * list of options generated automatically by the given situation. */
     Situation.prototype.canChoose = function(character, system, situation) {
-        if ($.isFunction(this._canChoose)) {
+        if (typeof this._canChoose === "function") {
             return this._canChoose(character, system, situation);
         } else {
             return this._canChoose;
@@ -231,7 +231,7 @@
     /* Returns the text that should be used to display this situation
      * in an automatically generated list of choices. */
     Situation.prototype.optionText = function(character, system, situation) {
-        if ($.isFunction(this._optionText)) {
+        if (typeof this._optionText === "function") {
             return this._optionText(character, system, situation);
         } else {
             return this._optionText;
@@ -304,7 +304,7 @@
     SimpleSituation.inherits(Situation);
     SimpleSituation.prototype.enter = function(character, system, from) {
         if (this.heading) {
-            if ($.isFunction(this.heading)) {
+            if (typeof this.heading === "function") {
                 system.writeHeading(this.heading());
             } else {
                 system.writeHeading(this.heading);
@@ -312,7 +312,7 @@
         }
         if (this._enter) this._enter(character, system, from);
         if (this.content) {
-            if ($.isFunction(this.content)) {
+            if (typeof this.content === "function") {
                 system.write(this.content());
             } else {
                 system.write(this.content);
@@ -785,7 +785,7 @@
         var i;
 
         // First check if we have a single string for the id or tag.
-        if ($.type(listOfOrOneIdsOrTags) == 'string') {
+        if (typeof listOfOrOneIdsOrTags === 'string') {
             listOfOrOneIdsOrTags = [listOfOrOneIdsOrTags];
         }
 
@@ -1684,7 +1684,7 @@
             var href = a.attr('href');
             if (!a.hasClass("raw")|| href.match(/[?&]raw[=&]?/)) {
                 if (href.match(linkRe)) {
-                    a.click(function(event) {
+                    a.on("click", function(event) {
                         event.preventDefault();
 
                         // If we're a once-click, remove all matching
@@ -1876,10 +1876,10 @@
 
         // Handle storage.
         if (hasLocalStorage()) {
-            var erase = $("#erase").click(function() {
+            var erase = $("#erase").on("click", function() {
                 doErase();
             });
-            var save = $("#save").click(saveGame);
+            var save = $("#save").on("click", saveGame);
 
             var storedCharacter = localStorage[getSaveId()];
             if (storedCharacter) {
@@ -1910,7 +1910,7 @@
         title.on("keydown.undumStart", function(event) {
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
-                title.click();
+                title.trigger("click");
             }
         });
         title.one('click', function() {
@@ -1936,7 +1936,7 @@
             // Make option clicks pass through to their first link.
             var link = $("a", this);
             if (link.length > 0) {
-                $(link.get(0)).click();
+                $(link.get(0)).trigger("click");
             }
         });
 
@@ -1971,7 +1971,7 @@
                 if (showing) $("#content_wrapper").show();
             }
         };
-        $(window).bind('resize', resize);
+        $(window).on('resize', resize);
         resize();
 
         // Handle display of the menu and resizing: used on mobile
@@ -1994,7 +1994,7 @@
         menu.css('top', -menu.height()-52);
 
         // Slide up and down on clicks from the main button.
-        $("#menu-button").click(function(event) {
+        $("#menu-button").on("click", function(event) {
             event.preventDefault();
             event.stopPropagation();
             if (menuVisible) {
@@ -2007,7 +2007,7 @@
 
         // Register for clicks on the individual menu items: show the
         // relevant item.
-        $("#menu a").click(function(event) {
+        $("#menu a").on("click", function(event) {
             event.preventDefault();
             event.stopPropagation();
             var target = $($(this).attr('href'));

@@ -13,7 +13,7 @@ requires a game definition file to be imported after it.
 
 The normal pattern of imports in the HTML file is therefore:
 
-    <script type="text/javascript" src="media/js/jquery-1.4.2.min.js"></script>
+    <script type="text/javascript" src="media/js/jquery-3.7.1.min.js"></script>
     <script type="text/javascript" src="media/js/undum.js"></script>
     <script type="text/javascript" src="media/js/mygame.game.js"></script>
 

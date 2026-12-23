@@ -126,7 +126,7 @@ For example, if you had 3 games: `episode1`, `episode2`, and
         css/ ...
         img/ ...
         js/
-            jquery-1.4.2.min.js
+            jquery-3.7.1.min.js
             undum.js
         games/
             episode1/
