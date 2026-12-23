@@ -53,7 +53,7 @@ files: [skills/**, source/.gitkeep, .gitignore]
   tech: skills/undum-story/SKILL.md, scripts/scaffold.mjs, scripts/check_story.mjs (passes on all 3 tutorials); Until TICKET-2.1
   by: claude
 - [x] Test the skill on a short story the owner picks {#story-skill-test}
-  tech: Booth_a_Tail.md -> 2 games (5 endings played in Chrome, save/load OK, no console errors); Until TICKET-2.2
+  tech: *.md -> 2 games (5 endings played in Chrome, save/load OK, no console errors); Until TICKET-2.2
   by: claude
 
 - [x] Write generated games into games/ and keep them out of git {#story-skill-games-dir}
