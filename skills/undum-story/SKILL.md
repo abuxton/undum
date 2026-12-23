@@ -1,0 +1,171 @@
+---
+name: undum-story
+description: >-
+  Write a playable Undum hypertext story from a premise, an outline, or an
+  existing short story, and check that it runs. Produces games/SLUG.html and
+  games/media/games/SLUG/SLUG.game.js in an Undum checkout, modelled on the
+  bundled tutorial. Use this whenever someone wants to create, adapt, extend,
+  branch, or fix an interactive story, choose-your-own-adventure, gamebook,
+  or hypertext fiction in an Undum repository. Use it even when the word
+  "Undum" isn't said, for example "turn this short story into a game", "add
+  an ending to the lighthouse story", or "make a CYOA from this fable".
+---
+
+# undum-story
+
+Undum is a client-side JavaScript library for hypertext interactive fiction.
+A story is one HTML page plus one `*.game.js` file. The player clicks links
+woven into the prose. Each click either moves the story to a new
+**situation** (a scene) or performs an **action** within the current one.
+What the player reads builds up into a transcript, so the finished playthrough
+should read like a story, not a menu.
+
+Your job is to turn the person's material into a game that runs, reads well,
+and passes the checks below.
+
+## Where things live
+
+All paths are relative to the repository root, the folder containing `games/` and
+`skills/`.
+
+| Path | What it is |
+|---|---|
+| `games/<slug>.html` | The page for the story. Created from `assets/story.html`. |
+| `games/media/games/<slug>/<slug>.game.js` | The story itself. Created from `assets/story.game.js`. |
+| `games/media/games/<slug>/` | Images or other media for this story only. |
+| `games/media/js/undum.js`, `games/media/css/**` | The engine and shared styles. **Don't edit these** for a story. If a story seems to need an engine change, stop and tell the person. |
+| `games/tutorial.en.html`, `games/media/games/tutorial/` | Working reference. Read them when unsure how something looks in practice. |
+
+`<slug>` is lowercase with hyphens, for example `the-lighthouse-keeper`.
+
+## Workflow
+
+### 1. Pin down the source and the shape
+
+Get these settled before writing. Ask only about what the conversation hasn't
+already answered.
+
+- **Source.** Is it a premise you'll write from scratch, or an existing text to
+  adapt? For an existing text, ask who holds the rights unless the person
+  already said. Public-domain works or the person's own writing are fine.
+  Record the original author and source in the page's credits either way.
+- **Length.** As a default for a short story: 8–20 situations, 2–4 endings, and
+  at most 3 qualities (tracked character stats such as courage or gold).
+  Go bigger only if asked.
+- **Tone and audience.** Copy the original's voice when adapting.
+
+### 2. Map the story before writing prose
+
+Write a short story map, either in your reply or as a comment block at the top of the
+game file. Show the person the map before you write the full story unless they asked you to
+just go. The map lists:
+
+- each situation id, with one line saying what happens there
+- the links out of each situation: which go to another situation and which are
+  actions in the same scene
+- the qualities, with their starting values and what changes them
+- the endings, and what leads to each
+
+Design principles, with reasons, are in `references/adapting-a-story.md`.
+Read it before you build the map. The key points:
+
+- Branch, then bring the paths back together. Branches that never rejoin
+  multiply the number of scenes you have to write.
+- When adapting, keep the original plot as one complete path through the
+  game. Add choices at the points where a character actually decides
+  something.
+- Use **actions** for looking at or examining things without moving the story on.
+  Use **situations** when something changes.
+
+### 3. Scaffold the files
+
+```bash
+node skills/undum-story/scripts/scaffold.mjs \
+  --slug the-lighthouse-keeper \
+  --title "The Lighthouse Keeper" \
+  --author "Jane Doe" \
+  --blurb "One short paragraph for the info panel." \
+  [--credit "Adapted from 'X' by Y (1902), public domain."] \
+  [--lang en]
+```
+
+This copies both templates, fills in the title, author, blurb and credit,
+generates a unique `undum.game.id`, and refuses to overwrite existing files.
+Run it from the repository root.
+
+### 4. Write the game
+
+Fill in `undum.game.situations`, `qualities`, `qualityGroups` and `init` in
+the generated game file. The full API, link syntax and CSS classes are in
+`references/undum-api.md`. Read it the first time you write a game in a
+session.
+
+Rules that cost the most time when broken:
+
+- **Situation ids and action names must be lowercase**: `a-z`, `0-9`, `_`
+  and `-` only. Undum only recognises a link as a story link if its `href` matches
+  `^([a-z0-9_-]+|\.)(\/[0-9a-z_-]+)?$`. Anything else, such as `Cellar` or
+  `go to cellar`, becomes an ordinary web link that leaves the game.
+- **Link syntax**: `href='cellar'` moves to a situation. `href='./look-around'`
+  performs an action in the current situation. `href='cellar/open-door'` moves, then
+  performs an action there.
+- **Quote style**: write JavaScript strings in double quotes and HTML attributes in single
+  quotes, as the tutorial does. To continue a string onto the next line, end the line with
+  `\`, and make sure nothing follows the backslash, not even a space.
+- **Randomness**: use `system.rnd` (for example `system.rnd.randomInt(1, 6)`).
+  Never use `Math.random()` or `Date`. Undum saves a game as the list of clicks
+  and replays it on load, so anything not reproducible breaks loading a save.
+- **Qualities**: change them with `system.setQuality(...)` or
+  `system.animateQuality(...)`, not by assigning to them directly. Direct
+  assignment is fine only in `init`. Every quality's `group` must exist in
+  `undum.game.qualityGroups`.
+- **Endings**: an ending is a situation with no links out. Close it with a
+  heading such as `<h1>The End</h1>` so the player knows the story is over.
+- **`once` links come back after a save is loaded**, because the replay doesn't
+  re-hide them. Use `once` only to avoid repeated description, never to stop the
+  player doing something twice. Track that with a quality or
+  `character.sandbox` and check it with `canView`.
+
+### 5. Check the structure
+
+```bash
+node skills/undum-story/scripts/check_story.mjs games/<slug>.html
+```
+
+The checker runs the game file against a stand-in for Undum, without a browser,
+and reports:
+
+- broken links and links Undum won't recognise
+- unknown actions, tags or qualities
+- missing page elements
+- situations the player can't reach
+- whether the story has endings
+
+Fix every **ERROR**. Read each **WARN** and either fix it or say why it's
+intended. It cannot judge prose, and it cannot follow links that code builds
+at runtime, so step 6 is still needed.
+
+### 6. Play it in a browser
+
+Saving only works when the page is served over http, not opened as a file:
+
+```bash
+cd games && python3 -m http.server 8000   # or: cd test_webservers && ruby serve.rb
+```
+
+Open `http://localhost:8000/<slug>.html`. Play through to every ending and
+watch the browser console for errors. Save partway, reload, and check that the
+game resumes in the same place. If you have browser tools, use them;
+otherwise give the person the URL and the routes to try.
+
+### 7. Changing a story later
+
+If you change the content after people may have saved a game, bump
+`undum.game.version`. Saves are keyed by id and version, so the bump stops
+Undum replaying an old click history into a changed story.
+
+## When you're done
+
+Report the files created, the story map (situations, endings and qualities), the
+checker result, and what you played through in the browser. Say what you
+couldn't check.
