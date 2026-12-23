@@ -28,19 +28,20 @@ and passes the checks below.
 All paths are relative to the repository root, the folder containing `games/` and
 `skills/`.
 
-**Story material is kept out of git by default.** Source texts go in
-`source/` and generated games go in `dest/`. Git ignores both folders except
-for their `.gitkeep` files, so neither a source text nor a generated game ends
-up in a commit by accident. Put a finished game into `games/` only if the
-person asks you to publish it in the repository.
+Games go where Undum's documentation puts them, in `games/`. **Story
+material stays out of git by default.** `.gitignore` ignores every page in
+`games/` and every folder in `games/media/games/` except the bundled tutorial.
+Source texts go in `source/`, which is ignored too, apart from its
+`.gitkeep`. So neither a source text nor a generated game ends up in a commit
+by accident. Commit a game only if the person asks you to publish it, using
+`git add -f` on its files.
 
 | Path | What it is |
 |---|---|
 | `source/` | Texts to adapt (Markdown, notes and so on). Read them; never edit them. Ignored by git. |
-| `dest/games/<slug>.html` | The page for the story. Created from `assets/story.html`. Ignored by git. |
-| `dest/games/media/games/<slug>/<slug>.game.js` | The story itself. Created from `assets/story.game.js`. |
-| `dest/games/media/games/<slug>/` | Images or other media for this story only. |
-| `dest/games/media/{js,css,img}` | Symlinks to the engine, created by `scaffold.mjs`. |
+| `games/<slug>.html` | The page for the story. Created from `assets/story.html`. Ignored by git. |
+| `games/media/games/<slug>/<slug>.game.js` | The story itself. Created from `assets/story.game.js`. Ignored by git. |
+| `games/media/games/<slug>/` | Images or other media for this story only. |
 | `games/media/js/undum.js`, `games/media/css/**` | The engine and shared styles. **Don't edit these** for a story. If a story seems to need an engine change, stop and tell the person. |
 | `games/tutorial.en.html`, `games/media/games/tutorial/` | Working reference. Read them when unsure how something looks in practice. |
 
@@ -100,15 +101,15 @@ node skills/undum-story/scripts/scaffold.mjs \
   --author "Jane Doe" \
   --blurb "One short paragraph for the info panel." \
   [--credit "Adapted from 'X' by Y (1902), public domain."] \
-  [--lang en] \
-  --root dest
+  [--lang en]
 ```
 
 This copies both templates, fills in the title, author, blurb and credit,
 generates a unique `undum.game.id`, and refuses to overwrite existing files.
-If the folder given by `--root` has no engine yet, it symlinks
-`games/media/{js,css,img}` from this repository into it. Run it from the
-repository root. Leave out `--root` only to publish a game into `games/`.
+Run it from the repository root. It writes into this repository's
+`games/` by default. To build a game somewhere else, pass `--root DIR`. If
+`DIR` has no engine, `scaffold.mjs` symlinks `games/media/{js,css,img}` into
+it.
 
 ### 4. Write the game
 
@@ -150,7 +151,7 @@ Rules that cost the most time when broken:
 ### 5. Check the structure
 
 ```bash
-node skills/undum-story/scripts/check_story.mjs dest/games/<slug>.html
+node skills/undum-story/scripts/check_story.mjs games/<slug>.html
 ```
 
 The checker runs the game file against a stand-in for Undum, without a browser,
@@ -171,7 +172,7 @@ at runtime, so step 6 is still needed.
 Saving only works when the page is served over http, not opened as a file:
 
 ```bash
-cd dest/games && python3 -m http.server 8765 --bind 127.0.0.1
+cd games && python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
 Port 8000 (the repo's usual one) is often taken by another program, so any

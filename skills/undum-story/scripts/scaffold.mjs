@@ -53,7 +53,7 @@ const lang = args.lang || "en";
 const root = resolve(args.root || ".");
 const gamesDir = join(root, "games");
 if (!existsSync(join(gamesDir, "media", "js", "undum.js"))) {
-  // An output root outside games/ (e.g. --root dest): link the engine in from
+  // A --root elsewhere with no engine of its own: link the engine in from
   // the repository this skill lives in, so the story plays without copying it.
   const repoMedia = resolve(here, "..", "..", "..", "games", "media");
   if (!existsSync(join(repoMedia, "js", "undum.js"))) {

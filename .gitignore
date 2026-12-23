@@ -4,8 +4,13 @@ ve
 .DS_Store
 .agenttrail/
 
-# Story inputs and generated games stay local; only the folders are tracked.
+# Story inputs stay local; only the folder is tracked.
 source/*
 !source/.gitkeep
-dest/*
-!dest/.gitkeep
+
+# Games generated into games/ stay local. Only the bundled tutorial is
+# tracked. To publish a game on purpose, use git add -f.
+games/*.html
+!games/tutorial.*.html
+games/media/games/*
+!games/media/games/tutorial/

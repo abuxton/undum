@@ -48,12 +48,16 @@ files: [games/*.html, games/media/games/**]
 tech: Claude skill skills/undum-story (SKILL.md + references + checker script)
 needs: [engine]
 links: [stories, docs, serve]
-files: [skills/**, source/.gitkeep, dest/.gitkeep, .gitignore]
+files: [skills/**, source/.gitkeep, .gitignore]
 - [x] Write the undum-story skill {#story-skill-write}
   tech: skills/undum-story/SKILL.md, scripts/scaffold.mjs, scripts/check_story.mjs (passes on all 3 tutorials); Until TICKET-2.1
   by: claude
 - [x] Test the skill on a short story the owner picks {#story-skill-test}
-  tech: Booth_a_Tail.md -> 2 games in dest/ (5 endings played in Chrome, save/load OK, no console errors); Until TICKET-2.2
+  tech: Booth_a_Tail.md -> 2 games (5 endings played in Chrome, save/load OK, no console errors); Until TICKET-2.2
+  by: claude
+
+- [x] Write generated games into games/ and keep them out of git {#story-skill-games-dir}
+  tech: Until TICKET-3.1; .gitignore keeps only the tutorial tracked under games/
   by: claude
 
 ## Serve games locally for testing {#serve}
@@ -81,5 +85,6 @@ files: [docs/**, README.md, CREDITS, LICENSE]
 - 2026-12-23 — The repo has no automated tests. Stories are checked by playing them in a browser through {#serve}.
 - 2026-12-23 — Until (untl) runs the work and the CI/CD workflow (Tickets, Jobs, claims). agenttrail monitors agent activity through this file. Tasks tracked in Until also appear here.
 - 2026-12-23 — Added the {#story-skill} component. It owns skills/**, which no other component claims. {#stories} will rely on it, and it already has a second task (the test run). Tracked in Until as TICKET-2.
-- 2026-12-23 — Story inputs go in source/ and generated games in dest/. Both are git-ignored except a .gitkeep, so story material never lands in a commit unless someone publishes a game into games/ on purpose. scaffold.mjs --root dest links the engine into dest/ instead of copying it.
+- 2026-12-23 — Story inputs go in source/, which is git-ignored except for a .gitkeep.
+- 2026-12-23 — Superseded the earlier dest/ folder: generated games go in games/, matching Undum's docs. .gitignore ignores every page and story folder in games/ except the tutorial, so new games never land in a commit unless published on purpose with git add -f (Until TICKET-3).
 - 2026-12-23 — {#docs-build} is unchecked: docs/out/doc is gitignored and absent, so there's no evidence the site has been built here.
