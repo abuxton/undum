@@ -1,0 +1,45 @@
+# Checks every committed game on each pull request and push to main.
+# Node only: no npm install, no package.json. Chrome comes with the runner.
+name: Check games
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check story structure (links, situations, endings)
+        run: |
+          status=0
+          for page in $(git ls-files 'games/*.html' ':!games/index.html'); do
+            echo "::group::$page"
+            node skills/undum-story/scripts/check_story.mjs "$page" || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Check the welcome page links
+        run: |
+          status=0
+          for href in $(grep -oE 'href="[^"#:]+"' games/index.html | sed 's/^href="//; s/"$//'); do
+            if [ -e "games/$href" ]; then echo "ok      $href"; else echo "::error file=games/index.html::missing link target: $href"; status=1; fi
+          done
+          exit $status
+
+      - name: Play the games in headless Chrome
+        run: |
+          node skills/undum-story/scripts/play_story.mjs --walks 6 \
+            $(git ls-files 'games/*.html' ':!games/index.html')

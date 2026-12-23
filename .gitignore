@@ -18,3 +18,6 @@ games/media/games/*
 
 # Agent working files (review material, scratch); never committed.
 tmp/
+
+# Claude Code worktrees for parallel agents; never committed.
+.claude/worktrees/
