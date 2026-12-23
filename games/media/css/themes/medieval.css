@@ -1,6 +1,7 @@
 /* Medieval: an illuminated manuscript. Black ink on cream vellum, deep red
  * and lapis-blue accents, a thin gold frame, and an illuminated capital
- * (a red letter on a gilded, bordered square) opening each new passage.
+ * (an engraved initial on a tile of red vines, the letter showing gold)
+ * opening each new passage.
  *
  * Use it with ?theme=medieval on the page address, or by putting
  *     undum.game.theme = "medieval";
@@ -9,8 +10,9 @@
  * the values. Every setting you can change is listed, with the default
  * look, at the top of ../undum.css; leave out any you want to keep.
  *
- * Everything here is CSS: no image or font files, nothing from outside.
- * The vellum texture and the gilding are gradients. Each --...-image
+ * The one file besides this one is the initials font, in medieval/ (see
+ * below); nothing is loaded from outside. The vellum texture and the
+ * gilding are gradients. Each --...-image
  * setting takes ONE image or gradient: undum.css uses it in a background
  * shorthand with a colour, where a comma-separated list is invalid and
  * the whole background is dropped. Headings ask for a
@@ -76,6 +78,20 @@
     outline-offset: -7px;
 }
 
+/* The initials font: "Arabesque Initialen", capitals with flower, leaf and
+ * vine ornament in a book style of about 1900, digitised by Dieter Steffmann
+ * (2002, http://www.steffmann.de), freeware. The file is unchanged. It has
+ * capitals only, which is all a drop capital needs; in this style I and J
+ * share one shape. The font draws the ornament in ink and leaves the letter
+ * as the gap, so the red ink over the gilded background shows a gold
+ * letter. Until the font loads (or if it can't), the capital is a red
+ * letter on the gilded square instead. */
+@font-face {
+    font-family: "Arabesque Initialen";
+    src: url("medieval/arabesque-initialen.ttf") format("truetype");
+    font-display: swap;
+}
+
 /* The illuminated capital: the first letter of each new passage. Undum
  * starts every passage with an <hr>, so "hr + p" finds it; "h1 + p" keeps
  * the passages that open with a heading. */
@@ -86,15 +102,15 @@
     float: left;
     display: block;
     position: static;
-    font-family: var(--title-font);
+    font-family: "Arabesque Initialen", var(--title-font);
     font-weight: normal;
-    font-size: 3em;
-    line-height: 1;
-    padding: 0.1em 0.14em 0.04em 0.14em;
-    margin: 0.08em 0.14em 0 0;
+    font-size: 3.6em;
+    line-height: 0.84;
+    padding: 0.02em;
+    margin: 0.06em 0.12em 0 0;
     color: #8b1a1a;
     background: linear-gradient(135deg, #f8e392 0%, #d9ae4c 40%, #b8862b 55%, #f1d27a 100%);
-    border: 2px solid #1f3f8f;
+    border: 2px solid #b8862b;
 }
 /* No indent beside the capital. */
 #content > hr + p, #content > hr + img + p {

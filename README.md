@@ -105,13 +105,13 @@ load it from Google again, add this line to your page's `<head>`:
 
 A theme changes how a game looks: colours, fonts and background
 images. The layout stays the same. Undum ships three sample themes,
-all plain CSS with no image or font files:
+all CSS with no image files (`medieval` brings one font for its capitals):
 
 | Theme | Look | Preview |
 |---|---|---|
 | `night` | A dark look, made from colours only | [tutorial.en.html?theme=night](https://blog.abcdevelopment.co.uk/undum/tutorial.en.html?theme=night) |
 | `scifi` | Neon-noir terminal: near-black panels, cyan and magenta lines, a monospace face, glow on headings and links | [tutorial.en.html?theme=scifi](https://blog.abcdevelopment.co.uk/undum/tutorial.en.html?theme=scifi) |
-| `medieval` | Illuminated manuscript: black ink on cream vellum, red and lapis accents, a gold frame, and a gilded capital opening each passage | [tutorial.en.html?theme=medieval](https://blog.abcdevelopment.co.uk/undum/tutorial.en.html?theme=medieval) |
+| `medieval` | Illuminated manuscript: black ink on cream vellum, red and lapis accents, a gold frame, and an engraved initial on a tile of red vines opening each passage | [tutorial.en.html?theme=medieval](https://blog.abcdevelopment.co.uk/undum/tutorial.en.html?theme=medieval) |
 
 To try a theme on any game, add `?theme=NAME` to the page address, for
 example `tutorial.en.html?theme=scifi`.
@@ -282,3 +282,11 @@ The code, documentation, styles, design and images are all distributed
 under the MIT license. This permits you to modify and use them, even
 for commercial use. A copy of the MIT license is found in the LICENSE
 file.
+
+The one exception is the font in
+`games/media/css/themes/medieval/arabesque-initialen.ttf`, which the
+`medieval` theme uses for its decorated capitals. It is "Arabesque
+Initialen", initials of about 1900 digitised by Dieter Steffmann
+(2002, http://www.steffmann.de). It is not covered by the MIT license:
+it is freeware, included unchanged, with thanks to Dieter Steffmann, who
+offers his digitised fonts for free use.
