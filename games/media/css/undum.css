@@ -355,3 +355,20 @@ img.float_left {
 #menu {
     display: none;
 }
+
+/* Keyboard focus: a clear ring for keyboard players, none for mouse clicks. */
+a:focus-visible, button:focus-visible, #title:focus-visible {
+    outline: 2px solid #900;
+    outline-offset: 2px;
+}
+#title:focus-visible {
+    outline-color: #e6e6c6;
+}
+
+/* Reduced motion: the engine turns jQuery animation off; this covers CSS. */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

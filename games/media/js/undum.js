@@ -64,7 +64,7 @@
 
     var AssertionError = function(message) {
         this.message = message;
-        this.name = AssertionError;
+        this.name = "AssertionError";
     };
     AssertionError.inherits(Error);
 
@@ -1293,10 +1293,7 @@
         if (str === undefined) {
             return str;
         } else {
-            var fstr = "(function(character, system, situation) {\n" +
-                str + "\n})";
-            var fn = eval(fstr);
-            return fn;
+            return new Function("character", "system", "situation", str);
         }
     };
 
@@ -1607,10 +1604,13 @@
 
     /* This gets called when the user clicks a link to carry out an
      * action. */
-    var processClick = function(code) {
+    var processClick = function(code, once) {
         var now = (new Date()).getTime() * 0.001;
         system.time = now - startTime;
-        progress.sequence.push({link:code, when:system.time});
+        var step = {link:code, when:system.time};
+        // Remember 'once' links so a loaded game hides them again.
+        if (once) step.once = true;
+        progress.sequence.push(step);
         processLink(code);
     };
 
@@ -1689,13 +1689,15 @@
 
                         // If we're a once-click, remove all matching
                         // links.
-                        if (system.options.all_links_once === false
-                          || (system.options.all_links_once === true
-                          && (a.hasClass("once") || href.match(/[?&]once[=&]?/)))) {
-                          system.clearLinks(href);
-                        }
+                        // (Upstream behaviour, kept as is: setting
+                        // all_links_once to false makes every link a
+                        // once link.)
+                        var once = system.options.all_links_once === false ||
+                            (system.options.all_links_once === true &&
+                             a.hasClass("once"));
+                        if (once) system.clearLinks(href);
 
-                        processClick(href);
+                        processClick(href, once);
                         return false;
                     });
                 } else {
@@ -1803,6 +1805,8 @@
             var step = progress.sequence[i];
             // The action must be done at the recorded time.
             system.time = step.when;
+            // Hide 'once' links again, as the original click did.
+            if (step.once) system.clearLinks(step.link);
             processLink(step.link);
         }
         interactive = true;
@@ -1846,6 +1850,27 @@
 
     /* Set up the game when everything is loaded. */
     $(function() {
+        // Game files may set animation speeds at the top level (as the
+        // tutorial does); those override the defaults in system.options.
+        var speedSettings = {
+            fadeSpeed: "fade_speed",
+            slideUpSpeed: "slide_up_speed",
+            mobileHide: "mobile_hide_speed",
+            progressBarSpeed: "progress_bar_speed"
+        };
+        $.each(speedSettings, function(gameKey, optionKey) {
+            if (typeof game[gameKey] === "number") {
+                system.options[optionKey] = game[gameKey];
+            }
+        });
+
+        // Respect the player's "reduce motion" setting: jQuery then
+        // jumps straight to the end of every animation.
+        if (window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            $.fx.off = true;
+        }
+
         // Compile additional situations from HTML
         loadHTMLSituations();
 
@@ -1879,9 +1904,23 @@
         // so that, if Javascript is off, it doesn't happen.)
         $(".click_message").show();
 
-        // Show the game when we click on the title.
-        $("#title").one('click', function() {
-            $("#content_wrapper, #legal").fadeIn(500);
+        // Show the game when we click on the title. Until then the
+        // title acts as a button, so keyboard players can start too.
+        var title = $("#title").attr({tabindex: 0, role: "button"});
+        title.on("keydown.undumStart", function(event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                title.click();
+            }
+        });
+        title.one('click', function() {
+            var hadFocus = title.is(":focus");
+            title.off("keydown.undumStart").removeAttr("tabindex role");
+            $("#legal").fadeIn(500);
+            $("#content_wrapper").fadeIn(500, function() {
+                // Hand keyboard focus to the first story link.
+                if (hadFocus) $("#content a").first().trigger("focus");
+            });
             $("#tools_wrapper").fadeIn(2000);
             $("#title").css("cursor", "default");
             $("#title .click_message").fadeOut(250);

@@ -62,9 +62,17 @@ development. It also has excellent Javascript debugging tools.
 
 2. Unzip Undum somewhere on your hard-drive.
 
-3. Open games/tutorial.html in your browser, and play through the tutorial.
+3. Serve the `games` folder and open the tutorial. Saving only works over
+   http, not when the page is opened as a file:
 
-4. Copy games/tutorial.html to a file that reflects your game name.
+   ```bash
+   cd games && python3 -m http.server 8000 --bind 127.0.0.1
+   ```
+
+   Then open <http://127.0.0.1:8000/tutorial.en.html> (German and Russian
+   versions are `tutorial.de.html` and `tutorial.ru.html`) and play through it.
+
+4. Copy games/tutorial.en.html to a file that reflects your game name.
 
 5. Edit your HTML file and add the title, author and description of
    the game you want to write. At the bottom of the file change the
@@ -74,6 +82,15 @@ development. It also has excellent Javascript debugging tools.
 6. Copy `tutorial.game.js` to the file name you chose in the last
    step. Open it and begin creating your game.
 
+
+The default stylesheet uses the Tangerine font for the decorative title when it is
+installed, and falls back to a standard serif otherwise. The pages no longer
+fetch it from Google, so games work offline and make no outside requests. To
+load it from Google again, add this line to your page's `<head>`:
+
+```html
+<link href="https://fonts.googleapis.com/css?family=Tangerine" rel="stylesheet">
+```
 
 Reference documentation, including full API details, is at
 [http://idmillington.github.io/undum/](http://idmillington.github.io/undum/),
