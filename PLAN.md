@@ -78,9 +78,9 @@ links: [stories]
 files: [test_webservers/**, .github/workflows/**, games/index.html]
 - [x] Start a local server with Ruby {#serve-ruby}
   tech: test_webservers/serve.rb (WEBrick, DocumentRoot ../games)
-- [ ] Serve games with one command and check them on every pull request {#serve-ci}
+- [x] Serve games with one command and check them on every pull request {#serve-ci}
   tech: python3 -m http.server docs, serve.rb optional, Node-only GitHub Action running check_story.mjs; GitHub #4, Until TICKET-6
-  from: roadmap
+  by: claude
 - [x] Publish the tutorials on the web with a welcome page {#serve-pages}
   tech: GitHub Pages via Actions from tracked games/, games/index.html styled with undum.css; GitHub #6, Until TICKET-7
   by: claude
@@ -113,3 +113,4 @@ files: [docs/**, README.md, CREDITS, LICENSE]
   - `once` is recorded in each saved click, and the replay hides those links again; old saves without the flag still load.
   - The Google Tangerine font link is removed from the pages. The CSS font stack keeps Tangerine first, so it is used if installed, and the README explains how to load it again.
 - 2026-12-23 — undum.com is down, so the fork hosts the tutorials on GitHub Pages (TICKET-7, #6). An Actions workflow publishes games/ from a clean checkout, so only tracked files go out; local stories stay unpublished. games/index.html is a static page in Undum's look (undum.css, no engine), so it needs no JavaScript and no save state.
+- 2026-12-23 — TICKET-6: the headless play-through is skills/undum-story/scripts/play_story.mjs, driving Chrome over the DevTools protocol with Node 22's built-in WebSocket, so CI and authors need no npm packages. It lives in the skill beside check_story.mjs so story authors use the same check as CI. It found a real bug on its first run: the Russian tutorial's woodcut images had the wrong path.

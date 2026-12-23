@@ -78,6 +78,8 @@ development. It also has excellent Javascript debugging tools.
 
    Then open <http://127.0.0.1:8000/tutorial.en.html> (German and Russian
    versions are `tutorial.de.html` and `tutorial.ru.html`) and play through it.
+   To try a game on your phone or another computer, or to check a game
+   automatically, see [Serving and Checking Games](#serving-and-checking-games).
 
 4. Copy games/tutorial.en.html to a file that reflects your game name.
 
@@ -201,6 +203,63 @@ Undum. The code has changed out of all recognition since them, as the
 grind-based game moved to Flash. But the name stuck for the Javascript
 framework.
 
+
+## Serving and Checking Games
+
+### Serve locally
+
+Games must be served over http for saving to work. From the repository
+root, one command does it (Python 3 comes with macOS and most Linux
+systems; on Windows use `python`):
+
+```bash
+cd games && python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Then open <http://127.0.0.1:8000/>. Stop the server with Ctrl+C.
+`test_webservers/serve.rb` still works but is optional: it needs the
+WEBrick gem, which Ruby hasn't shipped since 3.0 (`gem install webrick`).
+
+### Try it on other devices
+
+To play on a phone, tablet or second computer on the same network, serve
+on all interfaces instead:
+
+```bash
+cd games && python3 -m http.server 8000 --bind 0.0.0.0
+```
+
+Find your machine's address (macOS: `ipconfig getifaddr en0`, Linux:
+`hostname -I`, Windows: `ipconfig`) and open `http://ADDRESS:8000/` on the
+other device. A `.local` name such as `http://my-laptop.local:8000/` also
+works on most networks and survives the address changing.
+
+- Both devices must be on the same network; guest Wi-Fi usually keeps
+  devices apart. Allow Python through your firewall if asked.
+- **Everything in `games/` is visible to anyone on that network,**
+  including stories you never commit. Don't leave it running on shared or
+  public Wi-Fi.
+- Saves live in each browser, per address: a save made at `127.0.0.1`
+  won't appear at the network address or on another device.
+
+### Check a game
+
+Two scripts in `skills/undum-story/scripts/` need only Node 22 or newer,
+with no `npm install`:
+
+```bash
+# Structure: broken links, unknown situations, unreachable scenes, endings.
+node skills/undum-story/scripts/check_story.mjs games/tutorial.en.html
+
+# Play: clicks through to the endings in headless Chrome and fails on any
+# script error or missing file. Needs Chrome or Chromium installed.
+node skills/undum-story/scripts/play_story.mjs games/tutorial.en.html --walks 6
+```
+
+Both exit non-zero on failure. The `Check games` GitHub workflow
+(`.github/workflows/check-games.yml`) runs both on every committed game,
+and checks the links on `games/index.html`, for each pull request and
+each push to `main`.
 
 ## License
 
