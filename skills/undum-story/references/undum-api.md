@@ -46,6 +46,13 @@ and hyphens; any other value is ignored. A `?theme=NAME` on the page address
 overrides it, which is handy for previewing (`mygame.html?theme=night`). With
 neither, or if the theme file is missing, the game uses the default look.
 
+Sample themes in `games/media/css/themes/`, all CSS only:
+- `night`: dark, colours only.
+- `scifi`: neon-noir terminal (monospace, cyan and magenta lines, glowing headings and links). Suits science fiction and cyberpunk.
+- `medieval`: illuminated manuscript (vellum, red and lapis, a gilded capital on each passage's first paragraph). Suits fantasy and historical stories.
+
+To play a game through in a theme: `play_story.mjs games/<slug>.html --query theme=<name>`.
+
 ## 2. Situations
 
 ### SimpleSituation(content, opts): use this for almost everything

@@ -1,0 +1,94 @@
+/* Sci-fi: a neon-noir terminal. Near-black panels, thin cyan and magenta
+ * lines, a monospace face, and a soft glow on the title, headings and links
+ * only, so the story text itself stays easy to read. No animation.
+ *
+ * Use it with ?theme=scifi on the page address, or by putting
+ *     undum.game.theme = "scifi";
+ * in your game file. To make your own theme, copy this file to
+ * themes/YOURNAME.css (lowercase letters, digits and hyphens) and change
+ * the values. Every setting you can change is listed, with the default
+ * look, at the top of ../undum.css; leave out any you want to keep.
+ *
+ * Everything here is CSS: no image or font files, nothing from outside.
+ * The settings come first; the extra rules after them add the borders and
+ * glows that the settings don't cover.
+ */
+:root {
+    --body-font: "Courier New", Menlo, Consolas, monospace;
+    --title-font: Menlo, Consolas, "Courier New", monospace;
+
+    --page-bg: #04050a;
+    --page-image: radial-gradient(ellipse at top, #0b1326 0%, #04050a 70%);
+    --title-bg: #070b14;
+    --title-image: none;
+    --text-panel-bg: #060910;
+    --text-panel-image: none;
+    --tools-bg: #070b14;
+    --tools-image: none;
+
+    --ink: #b9f6dc;                      /* pale phosphor green */
+    --ink-strong: #e4fff2;
+    --heading-ink: #4ff0ff;              /* cyan */
+    --title-ink: #8ffaff;
+    --title-shadow: 0 0 6px rgba(0, 229, 255, 0.85),
+                    0 0 18px rgba(255, 43, 214, 0.45);
+    --muted-ink: #7fa8b8;
+    --legal-ink: #7fa8b8;
+    --warning-ink: #ff8a8a;
+    --link: #ff6fe4;                     /* magenta */
+    --focus-ring: #ff6fe4;
+    --title-focus-ring: #4ff0ff;
+
+    --rule: #00e5ff;
+    --faint-rule: rgba(0, 229, 255, 0.3);
+    --accent: #ff2bd6;
+    --accent-light: #4ff0ff;
+    --option-hover: rgba(0, 229, 255, 0.1);
+    --highlight: rgba(255, 43, 214, 0.45);
+    --progress-track: rgba(0, 229, 255, 0.12);
+
+    --button-ink: #04050a;
+    --button-disabled-bg: #1a2130;
+    --button-disabled-ink: #5d6b80;
+
+    --toolbar-image: linear-gradient(#0b1326, #04050a);
+    --toolbar-ink: #4ff0ff;
+    --toolbar-button-image: linear-gradient(#ff2bd6, #b0178f);
+    --toolbar-button-ink: #04050a;
+    --toolbar-button-border: #ff6fe4;
+}
+
+/* Extra rules. */
+
+/* Thin bright lines round every panel, with a faint glow. */
+#title, #content_wrapper, .tools {
+    border: 1px solid var(--rule);
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.22);
+}
+#title .label {
+    border: 1px solid rgba(255, 43, 214, 0.7);
+    box-shadow: 0 0 10px rgba(255, 43, 214, 0.3);
+}
+ul.options {
+    border-width: 1px;
+    box-shadow: 0 0 8px rgba(255, 43, 214, 0.25);
+}
+
+/* Glow on headings and links only; never on the story text. */
+#content h1, .tools h1 {
+    letter-spacing: 3px;
+    text-shadow: 0 0 6px rgba(0, 229, 255, 0.7);
+}
+a {
+    text-shadow: 0 0 4px rgba(255, 111, 228, 0.55);
+}
+
+/* The toolbar and the phone menu need a colour now their images are gone. */
+#toolbar {
+    background-color: #04050a;
+    border-bottom: 1px solid var(--rule);
+}
+#menu {
+    background-color: var(--tools-bg);
+    border: 1px solid var(--rule);
+}

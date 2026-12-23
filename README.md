@@ -104,11 +104,17 @@ load it from Google again, add this line to your page's `<head>`:
 ## Themes
 
 A theme changes how a game looks: colours, fonts and background
-images. The layout stays the same. Undum ships one sample theme,
-`night`, a dark look made from colours only.
+images. The layout stays the same. Undum ships three sample themes,
+all plain CSS with no image or font files:
+
+| Theme | Look | Preview |
+|---|---|---|
+| `night` | A dark look, made from colours only | [tutorial.en.html?theme=night](https://blog.abcdevelopment.co.uk/undum/tutorial.en.html?theme=night) |
+| `scifi` | Neon-noir terminal: near-black panels, cyan and magenta lines, a monospace face, glow on headings and links | [tutorial.en.html?theme=scifi](https://blog.abcdevelopment.co.uk/undum/tutorial.en.html?theme=scifi) |
+| `medieval` | Illuminated manuscript: black ink on cream vellum, red and lapis accents, a gold frame, and a gilded capital opening each passage | [tutorial.en.html?theme=medieval](https://blog.abcdevelopment.co.uk/undum/tutorial.en.html?theme=medieval) |
 
 To try a theme on any game, add `?theme=NAME` to the page address, for
-example `tutorial.en.html?theme=night`.
+example `tutorial.en.html?theme=scifi`.
 
 To give your game a theme, set it in your game file, next to the speed
 settings:
@@ -124,7 +130,9 @@ leaves the default look, so a typo never breaks the game. The page
 stays hidden until the theme has loaded, so players don't see the
 default look flash up first.
 
-To write a theme, copy `games/media/css/themes/night.css` to
+To write a theme, copy one of the samples (`night.css` is the simplest;
+`scifi.css` and `medieval.css` show extra rules for borders, glows and a
+decorated capital) from `games/media/css/themes/` to
 `games/media/css/themes/YOURNAME.css` and change the values. Each value
 is a CSS custom property (a named setting such as `--page-bg` or
 `--link`). They are all listed, with the default look, at the top of
@@ -145,7 +153,14 @@ A theme can add ordinary CSS rules too. Use them for your own images:
 write `body { background-image: url("mytheme/sky.jpg"); }` rather than
 putting the `url()` in a `--...-image` setting. Chrome reads a `url()`
 inside a setting relative to `undum.css`, not your theme file, so the
-path comes out wrong.
+path comes out wrong. Gradients are fine in a setting, but only one per
+setting: `undum.css` uses each image setting in a `background` shorthand
+with a colour, where a comma-separated list is invalid and the whole
+background disappears.
+
+To check a game in a theme automatically, pass the theme to the
+play-through: `node skills/undum-story/scripts/play_story.mjs
+games/tutorial.en.html --query theme=scifi`.
 
 Reference documentation, including full API details, is at
 [http://idmillington.github.io/undum/](http://idmillington.github.io/undum/),

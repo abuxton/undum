@@ -45,6 +45,9 @@ files: [games/media/css/**, games/media/img/**]
 - [x] Let each game pick a visual theme {#look-themes}
   tech: CSS custom properties for colours/images/fonts, themes/NAME.css, chosen by ?theme= or undum.game.theme; one sample theme; GitHub #8, Until TICKET-8
   by: claude
+- [x] Offer sample sci-fi and medieval themes {#look-sample-themes}
+  tech: themes/scifi.css (neon noir) + themes/medieval.css (illuminated manuscript), CSS only; GitHub #12, Until FEAT-1 (plan PLAN-1, job FEAT-1.2)
+  by: claude
 
 ## Write and play stories {#stories}
 tech: one HTML page + one *.game.js per story
@@ -114,3 +117,5 @@ files: [docs/**, README.md, CREDITS, LICENSE]
   - The Google Tangerine font link is removed from the pages. The CSS font stack keeps Tangerine first, so it is used if installed, and the README explains how to load it again.
 - 2026-12-23 — undum.com is down, so the fork hosts the tutorials on GitHub Pages (TICKET-7, #6). An Actions workflow publishes games/ from a clean checkout, so only tracked files go out; local stories stay unpublished. games/index.html is a static page in Undum's look (undum.css, no engine), so it needs no JavaScript and no save state.
 - 2026-12-23 — TICKET-6: the headless play-through is skills/undum-story/scripts/play_story.mjs, driving Chrome over the DevTools protocol with Node 22's built-in WebSocket, so CI and authors need no npm packages. It lives in the skill beside check_story.mjs so story authors use the same check as CI. It found a real bug on its first run: the Russian tutorial's woodcut images had the wrong path.
+- 2026-12-23 — FEAT-1 (PLAN-1): two sample themes, `scifi` (dark neon noir, bright retro lines) and `medieval` (illuminated manuscript, black on cream vellum, illuminated first letter). CSS only: no bundled fonts or images, nothing loaded from outside. Lands as a task under {#look}, not a new component, and waits on TICKET-8's theme mechanism being merged.
+- 2026-12-23 — FEAT-1 found two gaps in the theme settings, handled inside the theme files and noted on #8 rather than changing undum.css: (1) each --...-image setting takes one image or gradient only, because undum.css uses it in a background shorthand with a colour, where a list is invalid and the whole background is dropped; (2) undum.css tiles the title and panel images (the title from -1.1em), so a gradient there needs background-repeat: no-repeat in the theme. The illuminated capital goes on the first paragraph of each passage (#content > hr + p), as the accepted plan recommended.
