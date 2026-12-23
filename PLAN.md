@@ -18,9 +18,9 @@ files: [games/media/js/undum.js, games/media/js/jquery-2.1.3.min.js]
 - [x] Fix the engine bugs authors trip over {#engine-bugfix}
   tech: speed settings, once links after load, AssertionError name, eval -> new Function; GitHub #2, Until TICKET-4
   by: claude
-- [ ] Run on a current jQuery {#engine-jquery}
+- [x] Run on a current jQuery {#engine-jquery}
   tech: jQuery 2.1.3 -> 3.7.1, drop deprecated APIs; GitHub #3, Until TICKET-5 (after TICKET-4)
-  from: roadmap
+  by: claude
 
 ## Translate the game interface {#i18n}
 tech: per-language string tables in undum.language, chosen from <html lang>
@@ -81,7 +81,7 @@ files: [test_webservers/**, .github/workflows/**, games/index.html]
 - [ ] Serve games with one command and check them on every pull request {#serve-ci}
   tech: python3 -m http.server docs, serve.rb optional, Node-only GitHub Action running check_story.mjs; GitHub #4, Until TICKET-6
   from: roadmap
-- [~] Publish the tutorials on the web with a welcome page {#serve-pages}
+- [x] Publish the tutorials on the web with a welcome page {#serve-pages}
   tech: GitHub Pages via Actions from tracked games/, games/index.html styled with undum.css; GitHub #6, Until TICKET-7
   by: claude
 
