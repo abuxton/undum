@@ -1,0 +1,131 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Undum: Hypertext Interactive Fiction</title>
+    <meta name="description" content="Play the Undum tutorials: a hypertext interactive fiction framework that teaches itself as a game, in English, German and Russian.">
+
+    <link media="screen" rel="stylesheet" href="media/css/undum.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="apple-touch-icon" href="media/img/iphone/icon.png">
+    <link media="only screen and (max-width: 640px)"
+          rel="stylesheet" type="text/css" href="media/css/undum-mobile.css">
+
+    <!-- This page is static: no engine, no saves. In the games, the
+         engine reveals these panels after "click to begin"; here they
+         are shown straight away. -->
+    <style>
+      #content_wrapper, #legal { display: block; }
+      #tools_wrapper { display: block; }
+      #title { cursor: default; }
+      /* Make the whole option row the link, as in a game. */
+      ul.options li { padding: 0; }
+      ul.options li a { display: block; padding: 0.5em; border-bottom: none; }
+      ul.options li a:hover { border-bottom: none; }
+      ul.options .note { display: block; font-size: 0.85em; color: #654; }
+      .tools ul { margin: 0.5em 0 0 0; padding: 0; list-style: none; }
+      .tools li { margin-bottom: 0.4em; }
+    </style>
+  </head>
+  <body>
+    <div id="page">
+
+      <div id="tools_wrapper">
+        <div id="info_panel" class="tools left">
+          <h1>Undum</h1>
+          <p>
+            Undum is a pure client-side framework for narrative
+            interactive fiction, written by I&nbsp;D&nbsp;Millington.
+            A story is one web page and one JavaScript file, and it
+            runs entirely in the browser.
+          </p>
+        </div>
+
+        <div id="character_panel" class="tools right">
+          <h1>Editions</h1>
+          <ul>
+            <li><a href="tutorial.en.html" hreflang="en">English</a></li>
+            <li><a href="tutorial.de.html" hreflang="de" lang="de">Deutsch</a></li>
+            <li><a href="tutorial.ru.html" hreflang="ru" lang="ru">Русский</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="mid_panel">
+        <div id="title">
+          <div class="label">
+            <h1>Undum <span class="fancy">&amp;</span><br>
+              the Tutorials</h1>
+            <h2>hypertext interactive fiction</h2>
+          </div>
+        </div>
+
+        <div id="content_wrapper">
+          <main id="content">
+            <h1>A Door Left Open</h1>
+            <p>
+              Undum's old home at undum.com has gone quiet, but its
+              stories never needed a server to live on. Each one is a
+              page and a little JavaScript, so they still play
+              anywhere a browser can reach them, and here they are.
+            </p>
+            <p>
+              The tutorial is a game in its own right. It teaches Undum
+              by letting you play it: each choice shows off a feature,
+              and the text tells you how it was done. Choose a language
+              to begin.
+            </p>
+
+            <ul class="options">
+              <li><a href="tutorial.en.html" hreflang="en">The Undum
+                  Tutorial &amp; Interactive Example
+                  <span class="note">In English</span></a></li>
+              <li><a href="tutorial.de.html" hreflang="de"
+                  lang="de">Undum-Tutorium
+                  <span class="note">Auf Deutsch</span></a></li>
+              <li><a href="tutorial.ru.html" hreflang="ru"
+                  lang="ru">Учебник Undum
+                  <span class="note">На русском языке</span></a></li>
+            </ul>
+
+            <p>
+              Games remember your progress when you press Save. The
+              save stays in this browser, on this site, and nowhere
+              else.
+            </p>
+
+            <h1>Further Afield</h1>
+            <p>
+              To write your own story, start with the documentation,
+              then take a copy of the code.
+            </p>
+
+            <ul class="options">
+              <li><a class="raw" href="https://idmillington.github.io/undum/">The
+                  Undum documentation
+                  <span class="note">The full API reference, from the
+                  original project</span></a></li>
+              <li><a class="raw" href="https://github.com/idmillington/undum">The
+                  original Undum project
+                  <span class="note">I&nbsp;D&nbsp;Millington's
+                  repository on GitHub</span></a></li>
+              <li><a class="raw" href="https://github.com/abuxton/undum">This
+                  copy of Undum
+                  <span class="note">The fork that hosts these
+                  tutorials, with engine fixes and a story-writing
+                  skill</span></a></li>
+            </ul>
+          </main>
+        </div>
+
+        <footer id="legal">
+          <p>Undum and its tutorials &copy; 2009&ndash;2010 Ian Millington and the
+            <a class="raw" href="https://github.com/abuxton/undum/blob/main/CREDITS">Undum
+            authors</a>, released under the
+            <a class="raw" href="https://github.com/abuxton/undum/blob/main/LICENSE">MIT
+            licence</a>.</p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

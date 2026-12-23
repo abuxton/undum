@@ -42,6 +42,9 @@ files: [games/media/css/**, games/media/img/**]
 - [x] Let players zoom, use the keyboard and turn off motion {#look-a11y}
   tech: viewport, IE leftovers, optional font, focus styles, prefers-reduced-motion; GitHub #2, Until TICKET-4
   by: claude
+- [ ] Let each game pick a visual theme {#look-themes}
+  tech: CSS custom properties for colours/images/fonts, themes/NAME.css, chosen by ?theme= or undum.game.theme; one sample theme; GitHub #8, Until TICKET-8
+  from: roadmap
 
 ## Write and play stories {#stories}
 tech: one HTML page + one *.game.js per story
@@ -72,12 +75,15 @@ files: [skills/**, source/.gitkeep, .gitignore]
 ## Serve games locally for testing {#serve}
 tech: tiny web server on :8000 so localStorage saves work
 links: [stories]
-files: [test_webservers/**, .github/workflows/**]
+files: [test_webservers/**, .github/workflows/**, games/index.html]
 - [x] Start a local server with Ruby {#serve-ruby}
   tech: test_webservers/serve.rb (WEBrick, DocumentRoot ../games)
 - [ ] Serve games with one command and check them on every pull request {#serve-ci}
   tech: python3 -m http.server docs, serve.rb optional, Node-only GitHub Action running check_story.mjs; GitHub #4, Until TICKET-6
   from: roadmap
+- [~] Publish the tutorials on the web with a welcome page {#serve-pages}
+  tech: GitHub Pages via Actions from tracked games/, games/index.html styled with undum.css; GitHub #6, Until TICKET-7
+  by: claude
 
 ## Explain how to write a story {#docs}
 kind: knowledge
@@ -105,3 +111,4 @@ files: [docs/**, README.md, CREDITS, LICENSE]
   - Game-level speed settings (undum.game.fadeSpeed, slideUpSpeed, mobileHide) are copied over system.options at startup, so existing game files work as written.
   - `once` is recorded in each saved click, and the replay hides those links again; old saves without the flag still load.
   - The Google Tangerine font link is removed from the pages. The CSS font stack keeps Tangerine first, so it is used if installed, and the README explains how to load it again.
+- 2026-12-23 — undum.com is down, so the fork hosts the tutorials on GitHub Pages (TICKET-7, #6). An Actions workflow publishes games/ from a clean checkout, so only tracked files go out; local stories stay unpublished. games/index.html is a static page in Undum's look (undum.css, no engine), so it needs no JavaScript and no save state.
