@@ -1,0 +1,84 @@
+# undum
+
+## Run the story engine {#engine}
+tech: undum.js on jQuery 2.1.3, pure client-side JS
+files: [games/media/js/undum.js, games/media/js/jquery-2.1.3.min.js]
+- [x] Show story passages and clickable choices {#engine-situations}
+  tech: Situation / SimpleSituation, undum.js:155-345
+- [x] Track and display the character's stats {#engine-qualities}
+  tech: QualityDefinition family + System.setQuality, undum.js:376-995
+- [x] Save and load a game in the browser {#engine-save}
+  tech: saveGame / loadGame over localStorage, undum.js:42, 1772-1787
+- [x] Offer choices picked automatically by tag {#engine-implicit}
+  tech: System.getSituationIdChoices, undum.js:781
+- [x] Roll dice with repeatable results {#engine-random}
+  tech: Random(seed), undum.js:2100
+- [x] Disable a link after it is clicked once {#engine-once}
+  tech: `once` class handling in augmentLinks, undum.js:1690-1695
+
+## Translate the game interface {#i18n}
+tech: per-language string tables in undum.language, chosen from <html lang>
+needs: [engine]
+files: [games/media/js/lang/**]
+- [x] Show the interface in English {#i18n-en}
+  tech: built-in table, undum.js:2289-2290
+- [x] Show the interface in German, French and Russian {#i18n-de-fr-ru}
+  tech: lang/de.js, lang/fr.js, lang/ru.js
+
+## Style the game page {#look}
+tech: CSS + background images, mobile stylesheet
+links: [engine]
+files: [games/media/css/**, games/media/img/**]
+- [x] Lay out the page on desktop {#look-desktop}
+  tech: undum.css
+- [x] Lay out the page on phones {#look-mobile}
+  tech: undum-mobile.css + isMobileDevice, undum.js:57
+
+## Write and play stories {#stories}
+tech: one HTML page + one *.game.js per story
+needs: [engine]
+links: [i18n, look, serve]
+files: [games/*.html, games/media/games/**]
+- [x] Play the tutorial in English, German and Russian {#stories-tutorial}
+  tech: tutorial.{en,de,ru}.html + media/games/tutorial/tutorial.game.{en,de,ru}.js
+- [ ] Write our first own story {#stories-first}
+  tech: copy tutorial.en.html + tutorial.game.en.js to <name>.html / <name>.game.js
+
+## Turn a premise or short story into a game {#story-skill}
+tech: Claude skill skills/undum-story (SKILL.md + references + checker script)
+needs: [engine]
+links: [stories, docs, serve]
+files: [skills/**]
+- [x] Write the undum-story skill {#story-skill-write}
+  tech: skills/undum-story/SKILL.md, scripts/scaffold.mjs, scripts/check_story.mjs (passes on all 3 tutorials); Until TICKET-2.1
+  by: claude
+- [ ] Test the skill on a short story the owner picks {#story-skill-test}
+  tech: Until TICKET-2.2, waits on the owner's story choice
+  from: agent
+
+## Serve games locally for testing {#serve}
+tech: tiny web server on :8000 so localStorage saves work
+links: [stories]
+files: [test_webservers/**]
+- [x] Start a local server with Ruby {#serve-ruby}
+  tech: test_webservers/serve.rb (WEBrick, DocumentRoot ../games)
+
+## Explain how to write a story {#docs}
+kind: knowledge
+tech: Markdown guide + API reference rendered by a Jinja2 script
+links: [engine]
+files: [docs/**, README.md, CREDITS, LICENSE]
+- [x] Write the guide and API reference pages {#docs-pages}
+  tech: docs/src/*.md (introduction, creating, files, HTML, API, implicit, i18n, index)
+- [ ] Build the reference site locally {#docs-build}
+  tech: python docs/make.py -> docs/out/doc (gitignored; not present; needs Markdown + Jinja2)
+
+## decisions
+- 2026-12-23 — Backfilled this plan from the code and git history (claude). Six components; every [x] cites the source file that implements it.
+- 2026-12-23 — This fork is an independent story-writing workstream. New work is stories under {#stories}; the engine, translations, styles and docs are inherited and treated as done. We don't take work from or send work to the original project.
+- 2026-12-23 — The git history ends 2018-10-11 (1bf4118). Nothing was in progress, so no task is marked [~].
+- 2026-12-23 — The README is out of date: "Getting Started" says games/tutorial.html, which no longer exists. The tutorial is now tutorial.en.html, .de.html and .ru.html. We use the actual files, not the README.
+- 2026-12-23 — The repo has no automated tests. Stories are checked by playing them in a browser through {#serve}.
+- 2026-12-23 — Until (untl) runs the work and the CI/CD workflow (Tickets, Jobs, claims). agenttrail monitors agent activity through this file. Tasks tracked in Until also appear here.
+- 2026-12-23 — Added the {#story-skill} component. It owns skills/**, which no other component claims. {#stories} will rely on it, and it already has a second task (the test run). Tracked in Until as TICKET-2.
+- 2026-12-23 — {#docs-build} is unchecked: docs/out/doc is gitignored and absent, so there's no evidence the site has been built here.

@@ -2,3 +2,4 @@
 docs/out/doc
 ve
 .DS_Store
+.agenttrail/
