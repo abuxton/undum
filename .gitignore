@@ -12,6 +12,7 @@ source/*
 # tracked. To publish a game on purpose, use git add -f.
 games/*.html
 !games/tutorial.*.html
+!games/index.html
 games/media/games/*
 !games/media/games/tutorial/
 

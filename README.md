@@ -1,5 +1,12 @@
 # Undum
 
+**Play the tutorials online at <https://blog.abcdevelopment.co.uk/undum/>.**
+The original site, undum.com, is no longer available, so this fork
+publishes the tutorials with GitHub Pages. Every push to `main` that
+changes `games/` updates the site (see `.github/workflows/pages.yml`).
+Only committed files are published; stories you keep locally in
+`games/` stay private.
+
 Undum is a game framework for building a sophisticated form of
 hypertext interactive fiction.
 
