@@ -2,7 +2,7 @@
 // Play an Undum game in headless Chrome and fail on runtime errors.
 //
 //   node skills/undum-story/scripts/play_story.mjs games/tutorial.en.html [more pages...]
-//        [--walks N] [--max-steps N] [--chrome PATH]
+//        [--walks N] [--max-steps N] [--query STRING] [--chrome PATH]
 //
 // For each page it serves the page's folder on a local port, opens the page
 // in a fresh headless Chrome tab, clicks "begin", then follows story links,
@@ -13,6 +13,8 @@
 //
 // Needs Node 22+ (built-in WebSocket) and Chrome or Chromium. No npm packages.
 // Set CHROME or pass --chrome if Chrome isn't found automatically.
+// --query adds a query string to every page, for example --query theme=scifi
+// to play the games in a theme.
 
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
@@ -32,9 +34,10 @@ const opt = (name, dflt) => {
 const walks = Number(opt("--walks", 6));
 const maxSteps = Number(opt("--max-steps", 250));
 const chromeArg = opt("--chrome", process.env.CHROME);
+const query = (opt("--query", "") || "").replace(/^\?/, "");
 const pages = args;
 if (!pages.length || pages.some((p) => p.startsWith("--"))) {
-  console.error("usage: play_story.mjs PAGE.html [PAGE.html...] [--walks N] [--max-steps N] [--chrome PATH]");
+  console.error("usage: play_story.mjs PAGE.html [PAGE.html...] [--walks N] [--max-steps N] [--query STRING] [--chrome PATH]");
   process.exit(2);
 }
 
@@ -185,7 +188,7 @@ async function playPage(port, pageFile) {
     for (let w = 0; w < walks; w++) {
       await cdp.send("Runtime.evaluate", { expression: "localStorage.clear()" }).catch(() => {});
       const loaded = cdp.once("Page.loadEventFired");
-      await cdp.send("Page.navigate", { url: `${url}?walk=${w}` });
+      await cdp.send("Page.navigate", { url: `${url}?${query ? query + "&" : ""}walk=${w}` });
       await loaded;
       const r = await cdp.send("Runtime.evaluate", {
         expression: WALK(maxSteps, JSON.stringify(seen)), awaitPromise: true, returnByValue: true,
@@ -220,7 +223,7 @@ let failed = 0;
 try {
   for (const page of pages) {
     const r = await playPage(port, page);
-    console.log(`\n${r.page}`);
+    console.log(`\n${r.page}${query ? "?" + query : ""}`);
     for (const [e, n] of Object.entries(r.endings || {})) console.log(`  ending ×${n}: ${e}`);
     if (r.loops) console.log(`  ⚠ ${r.loops} walk(s) hit --max-steps without an ending`);
     if (r.links !== undefined) console.log(`  ${r.links} distinct links taken`);
