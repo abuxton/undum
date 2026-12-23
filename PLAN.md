@@ -42,6 +42,9 @@ files: [games/media/css/**, games/media/img/**]
 - [x] Let players zoom, use the keyboard and turn off motion {#look-a11y}
   tech: viewport, IE leftovers, optional font, focus styles, prefers-reduced-motion; GitHub #2, Until TICKET-4
   by: claude
+- [ ] Let each game pick a visual theme {#look-themes}
+  tech: CSS custom properties for colours/images/fonts, themes/NAME.css, chosen by ?theme= or undum.game.theme; one sample theme; GitHub #8, Until TICKET-8
+  from: roadmap
 
 ## Write and play stories {#stories}
 tech: one HTML page + one *.game.js per story
